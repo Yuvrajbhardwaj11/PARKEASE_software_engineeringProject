@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+const base=(process.env.BASE_URL||'http://127.0.0.1:5058').replace(/\/$/,'');let checks=0;
+async function api(method,path,body,status=200,token){const response=await fetch(base+'/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const data=await response.json();assert.equal(response.status,status,`${method} ${path}: ${JSON.stringify(data)}`);checks++;return data;}
+const nonce=Date.now(),password='India-fixture-password-9!';
+async function account(n,operator=false){const email=`india-${nonce}-${n}@example.test`;await api('POST',operator?'/auth/operator-register':'/auth/register',{name:'India Test '+n,email,password,role:'admin'},201);const user=await api('POST','/auth/login',{email,password});assert.equal(user.role,operator?'operator':'driver');return user;}
+const driver=await account('driver'),other=await account('other'),op=await account('operator',true),op2=await account('operator2',true);
+await api('GET','/health/live');assert.equal((await api('GET','/regions')).length,8);await api('GET','/admin/facilities',undefined,401);await api('GET','/admin/facilities',undefined,403,driver.token);
+const details={name:'Demo Delhi '+nonce,city:'Delhi',address:'Demonstration only, Connaught Place',latitude:28.63,longitude:77.22,ratePerHour:60,totalSlots:3,evSlots:1,floorCount:2};
+await api('POST','/admin/facilities',details,403,driver.token);
+await api('POST','/admin/facilities',{...details,city:'London'},400,op.token);await api('POST','/admin/facilities',{...details,latitude:55},400,op.token);await api('POST','/admin/facilities',{...details,totalSlots:0},400,op.token);await api('POST','/admin/facilities',{...details,evSlots:5},400,op.token);
+let facility=await api('POST','/admin/facilities',{...details,owner:op2.id,country:'UK',currency:'GBP'},201,op.token);assert.equal(facility.owner,op.id);assert.equal(facility.country,'India');assert.equal(facility.currency,'INR');assert.equal(facility.availableSlots,3);
+const otherFacility=await api('POST','/admin/facilities',{...details,name:'Demo Mumbai '+nonce,city:'Mumbai',latitude:19.076,longitude:72.8777},201,op2.token);
+let delhi=await api('GET','/facilities?city=Delhi');assert.ok(delhi.some(f=>f._id===facility._id));assert.ok(!delhi.some(f=>f._id===otherFacility._id));assert.ok(!delhi[0].owner);
+await api('GET','/facilities?city=Unknown',undefined,400);await api('GET','/facilities?lat=invalid&lng=77',undefined,400);
+let slots=await api('GET',`/facilities/${facility._id}/slots`);assert.equal(slots.length,3);assert.equal(new Set(slots.map(s=>s.floor)).size,2);
+assert.equal((await api('GET','/admin/facilities',undefined,200,op.token)).length,1);
+assert.equal((await api('GET','/admin/facilities',undefined,200,op2.token)).length,1);
+await api('PATCH',`/admin/facilities/${facility._id}`,details,404,op2.token);await api('DELETE',`/admin/facilities/${facility._id}`,undefined,404,op2.token);await api('PUT',`/admin/facilities/${facility._id}/capacity`,{totalSlots:2},404,op2.token);
+const car=await api('POST','/vehicles',{plateNumber:'DL01TEST'+String(nonce).slice(-4),isEV:true},201,driver.token);
+await api('POST','/reservations',{vehicle:car._id,facility:facility._id},403,other.token);
+const booking=await api('POST','/reservations',{vehicle:car._id,facility:facility._id,estimatedHours:4},201,driver.token);assert.equal(booking.ratePerHourAtBooking,60);
+await api('DELETE',`/admin/facilities/${facility._id}`,undefined,409,op.token);
+await api('PATCH',`/admin/facilities/${facility._id}`,{...details,totalSlots:2},409,op.token);
+await api('PATCH',`/admin/facilities/${facility._id}`,{...details,city:'Mumbai',latitude:19.076,longitude:72.8777},409,op.token);
+facility=await api('PATCH',`/admin/facilities/${facility._id}`,{...details,ratePerHour:120},200,op.token);
+await api('POST','/payments',{reservationId:booking._id,method:'card'},403,other.token);const paid=await api('POST','/payments',{reservationId:booking._id,method:'card',amount:9999},201,driver.token);assert.equal(paid.payment.amount,0);
+await api('POST','/payments',{reservationId:booking._id,method:'card'},409,driver.token);
+await api('POST','/sessions/entry',{reservationId:booking._id,facilityId:otherFacility._id},409,driver.token);
+const entries=await Promise.all([1,2].map(()=>fetch(base+'/api/sessions/entry',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+driver.token},body:JSON.stringify({reservationId:booking._id,facilityId:facility._id,preferEV:true})})));
+assert.deepEqual(entries.map(r=>r.status).sort(),[201,409]);checks++;const session=await entries.find(r=>r.status===201).json();assert.equal(session.ratePerHourAtEntry,60);
+await api('POST',`/sessions/${session._id}/exit-request`,{},403,other.token);const bill=await api('POST',`/sessions/${session._id}/exit-request`,{},200,driver.token);assert.equal(bill.billAmount,1);
+await api('POST',`/sessions/${session._id}/release`,{},409,driver.token);
+await api('POST',`/sessions/${session._id}/confirm-payment`,{method:'wallet'},409,driver.token);
+await api('POST','/account/wallet/topup',{amount:9999},400,driver.token);await api('POST','/account/wallet/topup',{amount:20},200,driver.token);
+let exit=await api('POST',`/sessions/${session._id}/confirm-payment`,{method:'wallet'},200,driver.token);assert.ok(new Date(exit.exitAuthorizedUntil)>new Date());assert.equal((await api('GET','/account/overview',undefined,200,driver.token)).walletBalance,19);
+await api('POST',`/sessions/${session._id}/confirm-payment`,{method:'wallet'},409,driver.token);
+if(process.env.LOCAL_TEST_FIXTURES==='1'){
+ const {createRequire}=await import('node:module');const mongoose=createRequire(new URL('../server/package.json',import.meta.url))('mongoose');const db=await mongoose.createConnection(process.env.MONGO_URI,{dbName:process.env.MONGO_DB_NAME}).asPromise();
+ await db.collection('sessions').updateOne({_id:new mongoose.Types.ObjectId(session._id)},{$set:{exitAuthorizedUntil:new Date(0)}});
+ await api('POST',`/sessions/${session._id}/release`,{},409,driver.token);exit=await api('POST',`/sessions/${session._id}/confirm-payment`,{method:'card'},200,driver.token);await db.close();
+}
+await api('POST',`/sessions/${session._id}/release`,{},403,other.token);await api('POST',`/sessions/${session._id}/release`,{},200,driver.token);await api('POST',`/sessions/${session._id}/release`,{},409,driver.token);
+const own=await api('GET','/account/overview',undefined,200,driver.token);assert.equal(own.reservations.find(r=>r._id===booking._id).status,'completed');assert.equal((await api('GET','/account/overview',undefined,200,other.token)).reservations.length,0);
+assert.equal((await api('GET','/facilities/'+facility._id)).availableSlots,3);
+assert.ok((await api('GET','/admin/revenue',undefined,200,op.token)).some(r=>r.facilityId===facility._id));assert.equal((await api('GET','/admin/revenue',undefined,200,op2.token)).length,0);
+await api('DELETE',`/admin/facilities/${facility._id}`,undefined,200,op.token);await api('GET','/facilities/'+facility._id,undefined,404);
+await api('POST','/reservations',{vehicle:car._id,facility:facility._id},409,driver.token);await api('POST',`/admin/facilities/${facility._id}/restore`,{},404,op2.token);await api('POST',`/admin/facilities/${facility._id}/restore`,{},200,op.token);
+await api('PUT',`/admin/facilities/${facility._id}/capacity`,{totalSlots:5,evSlots:2,floorCount:2},200,op.token);assert.equal((await api('GET',`/facilities/${facility._id}/slots`)).length,5);
+const pending=await api('POST','/reservations',{vehicle:car._id,facility:facility._id},201,driver.token);await api('POST',`/reservations/${pending._id}/cancel`,{},200,driver.token);assert.equal((await api('GET','/facilities/'+facility._id)).availableSlots,5);
+console.log(JSON.stringify({status:'passed',checks,scope:'India locations, operator ownership, capacity, rate snapshots, demo wallet, timed exit, archive/restore and driver lifecycle'},null,2));

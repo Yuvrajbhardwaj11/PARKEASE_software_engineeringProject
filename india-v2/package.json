@@ -1,0 +1,16 @@
+{
+  "name": "parkease-india-v2",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "start": "npm --prefix server start",
+    "test:api": "node scripts/test-api.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

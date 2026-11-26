@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ParkEase India - Operator Portal</title><link rel="stylesheet" href="styles.css"/></head>
+<body data-page="admin" class="bg-brand-dark text-slate-100 antialiased min-h-screen">
+<header id="mainNavbar" class="sticky top-0 z-40 border-b border-slate-800 bg-brand-dark/95 backdrop-blur-xl"><div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap gap-4 items-center justify-between"><a href="/" class="text-xl font-black">Park<span class="text-emerald-400">Ease</span> <span class="text-xs font-normal text-slate-400">India · Operator Portal</span></a><div id="userAuthHeaderSection" class="flex items-center gap-2"></div></div></header>
+<div id="globalNotice" role="status" aria-live="polite" class="hidden fixed top-24 left-4 right-4 z-[80] max-w-3xl mx-auto rounded-xl px-4 py-3 text-sm shadow-xl"></div>
+<main class="max-w-7xl mx-auto px-4 sm:px-8 py-10"><div class="flex flex-wrap gap-4 items-end justify-between mb-8"><div><p class="text-xs uppercase tracking-wider font-bold text-emerald-400 mb-2">Your locations. Your capacity.</p><h1 class="text-3xl sm:text-4xl font-black">Parking operator command centre</h1><p class="text-sm text-slate-400 mt-3">Add and manage parking in Indian metro cities. Rates use Indian rupees.</p></div><a href="/" class="secondary-button">Open driver website</a></div>
+<section id="adminAccessPanel" class="glass-panel rounded-3xl p-8 max-w-xl"><h2 class="text-xl font-bold mb-3">Sign in as a parking operator</h2><p class="text-sm text-slate-400 mb-5">Each operator manages only their own listings. Operator self-registration is available for this academic demonstration.</p><div class="flex flex-wrap gap-3"><button class="action-button" onclick="openAuthModal('login')">Operator sign in</button><button class="secondary-button" onclick="openAuthModal('register')">Create operator account</button></div><p id="adminAccessMessage" class="text-sm text-amber-200 mt-4"></p></section>
+<div id="adminContent" class="hidden space-y-8">
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4"><div class="glass-panel rounded-2xl p-5"><p class="text-xs text-slate-400">Active locations</p><strong id="operatorCount" class="text-3xl text-emerald-400 mini-stat">0</strong></div><div class="glass-panel rounded-2xl p-5"><p class="text-xs text-slate-400">Available spaces</p><strong id="operatorFree" class="text-3xl text-cyan-400 mini-stat">0</strong></div><div class="glass-panel rounded-2xl p-5"><p class="text-xs text-slate-400">Completed demo bills</p><strong id="operatorRevenue" class="text-3xl text-indigo-300 mini-stat">₹0.00</strong><p class="text-[11px] text-slate-500 mt-1">Simulated amounts, not real collected revenue</p></div></section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<form id="operatorFacilityForm" onsubmit="saveParkingLocation(event)" class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-7 space-y-4">
+<div class="flex justify-between items-center gap-3"><h2 id="facilityFormTitle" class="text-xl font-bold">Add parking location</h2><button type="button" class="text-xs text-emerald-300 underline" onclick="resetOperatorForm()">Clear form</button></div>
+<label class="form-label">Location name<input id="opName" class="form-input mt-1" required maxlength="100" placeholder="e.g. Connaught Place Demo Parking"/></label>
+<label class="form-label">City<select id="opCity" class="form-input mt-1" onchange="setCityCoordinates()" required></select></label>
+<label class="form-label">Street address<input id="opAddress" class="form-input mt-1" required minlength="5" maxlength="250" placeholder="Street, area, landmark"/></label>
+<div class="grid grid-cols-2 gap-3"><label class="form-label">Latitude<input id="opLat" class="form-input mt-1" type="number" step="any" min="6" max="38" required/></label><label class="form-label">Longitude<input id="opLng" class="form-input mt-1" type="number" step="any" min="68" max="98" required/></label></div>
+<p class="text-[11px] text-slate-400">City selection starts at an approximate city centre. Enter the actual parking map pin before saving.</p>
+<label class="form-label">Hourly rate (₹)<input id="opRate" class="form-input mt-1" type="number" step="0.01" min="1" max="5000" value="60" required/></label>
+<div class="grid grid-cols-3 gap-3"><label class="form-label">Total spaces<input id="opTotal" class="form-input mt-1" type="number" min="1" max="500" value="20" required/></label><label class="form-label">EV spaces<input id="opEv" class="form-input mt-1" type="number" min="0" max="500" value="4" required/></label><label class="form-label">Floors<input id="opFloors" class="form-input mt-1" type="number" min="1" max="20" value="2" required/></label></div>
+<label class="flex gap-2 items-center text-sm"><input id="opActive" type="checkbox" checked/>Visible to drivers</label>
+<p class="text-xs text-slate-400">Capacity layout can change only when no current bookings or parked vehicles remain. Rate edits apply to new bookings.</p>
+<button id="operatorSaveButton" class="action-button w-full" type="submit">Add parking location</button>
+</form>
+<div class="lg:col-span-7"><div class="flex items-center justify-between gap-3 mb-5"><h2 class="text-xl font-bold">Your parking locations</h2><button class="secondary-button" onclick="loadOperatorData()">Refresh</button></div><label class="flex gap-2 text-xs text-slate-400 mb-4"><input id="showArchived" type="checkbox" onchange="renderOperatorFacilities()"/>Include removed locations</label><div id="operatorFacilities" class="space-y-4"></div></div>
+</section></div>
+</main><footer class="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-xs text-slate-500 border-t border-slate-800">ParkEase India V2 · Separate project and database · Academic demonstration</footer>
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md items-center justify-center p-4">
+    <div class="relative glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-700 shadow-2xl space-y-5">
+      
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button id="tabAuthLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 text-xs font-bold bg-slate-800 text-emerald-400 rounded-lg border border-emerald-500/30">Sign In</button>
+        <button id="tabAuthRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 text-xs font-bold text-slate-400 hover:text-white">Create account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="authLoginForm" onsubmit="handleUserLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Email Address</label>
+          <input id="loginEmailInput" type="email" autocomplete="email" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:border-emerald-500 focus:outline-none"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Password</label>
+          <input id="loginPasswordInput" type="password" autocomplete="current-password" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs focus:border-emerald-500 focus:outline-none"/>
+        </div>
+        <button type="submit" class="w-full py-3 bg-emerald-500 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-emerald-500/20 hover:bg-emerald-400">
+          Sign In to ParkEase
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="authRegisterForm" onsubmit="handleUserRegister(event)" class="hidden space-y-3">
+        <label class="block text-xs font-bold text-slate-300">Account type<select id="regAccountType" onchange="updateAccountType()" class="form-input mt-1"><option value="driver">Driver</option><option value="operator">Parking operator (demo)</option></select></label>
+        <label class="block text-xs font-bold text-slate-300">Password<input id="regPasswordInput" type="password" minlength="8" maxlength="72" autocomplete="new-password" required class="form-input mt-1"/></label>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-0.5">Full Name</label>
+          <input id="regNameInput" type="text" placeholder="Yuvraj Bhardwaj" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-0.5">Email</label>
+          <input id="regEmailInput" type="email" placeholder="yuvraj@thapar.edu" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-0.5">Vehicle License Plate (for ANPR Entry)</label>
+          <input id="regPlateInput" type="text" placeholder="DL01AB1234" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono font-bold text-xs uppercase"/>
+        </div>
+        <div id="regEvRow" class="flex items-center gap-2 pt-1">
+          <input id="regIsEvCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500"/>
+          <label for="regIsEvCheckbox" class="text-xs text-slate-300 font-semibold">Electric vehicle (prefer an EV space)</label>
+        </div>
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-emerald-500/20">
+          Create Account & Vehicle Profile
+        </button>
+      </form>
+
+      <!-- Profile View -->
+      <div id="authProfileView" class="hidden space-y-3 text-xs">
+        <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+          <div class="flex justify-between"><span>User:</span> <strong class="text-white">Yuvraj Bhardwaj</strong></div>
+          <div class="flex justify-between"><span>Email:</span> <strong class="text-slate-300">yuvraj@thapar.edu</strong></div>
+          <div class="flex justify-between"><span>FASTag Wallet:</span> <strong class="text-emerald-400 font-mono">Demo credits</strong></div>
+        </div>
+        <button onclick="handleUserLogout()" class="w-full py-2.5 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-xl font-bold hover:bg-rose-500/30">
+          Sign Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+<script src="app.js"></script></body></html>
