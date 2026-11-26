@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParkEase — City-Wide Intelligent & Queue-less Parking Ecosystem</title>
+  <title>ParkEase India | Find parking. Arrive with a plan.</title><meta name="description" content="Find operator-managed parking across Indian metro cities. Compare INR rates, reserve capacity and manage your parking journey with ParkEase."/><meta name="theme-color" content="#080e19"/>
   
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -17,157 +17,98 @@
   <div class="fixed top-1/3 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
   <div class="fixed bottom-10 left-1/3 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-  <!-- STICKY NAVBAR -->
-  <header id="mainNavbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-3.5 px-4 sm:px-8 border-b border-transparent">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-      
-      <!-- Logo & Academic Credential -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-            </svg>
-          </div>
-        </div>
-        <div>
-          <span class="text-xl font-black tracking-tight text-white flex items-center gap-1">
-            Park<span class="text-emerald-400">Ease</span>
-          </span>
-          <span class="block text-[10px] font-mono tracking-wider text-slate-400 uppercase">UCS503P • Thapar Institute</span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
-        <a href="#discovery" class="hover:text-emerald-400 transition-colors">Facilities & Capacity</a>
-        <a href="#workflow-sim" class="hover:text-emerald-400 transition-colors">13-Stage Workflow</a>
-        <a href="#floor-map" class="hover:text-emerald-400 transition-colors">Live Floor Telemetry</a>
-        <a href="#architecture" class="hover:text-emerald-400 transition-colors">Core Pillars</a>
-        <a href="/admin.html" class="hover:text-emerald-400 transition-colors">Operator Portal</a>
-      </nav>
-
-      <!-- Auth State, Wallet & Audio Actions -->
-      <div class="flex items-center gap-2.5">
-        
-        <!-- Sound Toggle -->
-        <button id="soundToggleBtn" class="p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors" title="Toggle UI Audio">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-          </svg>
-          <span class="hidden xl:inline text-xs font-medium">Audio</span>
-        </button>
-
-        <!-- Dynamic Auth & Wallet Section -->
-        <div id="userAuthHeaderSection" class="flex items-center gap-2">
-          <!-- Rendered by JavaScript -->
-        </div>
-
-      </div>
-
+  <a class="skip-link" href="#discovery">Skip to parking search</a>
+  <header id="mainNavbar" class="fixed top-0 left-0 right-0 z-40 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-5">
+      <a href="/" class="brand-lockup" aria-label="ParkEase India home"><span class="brand-mark">P<span>→</span></span><span>Park<span class="text-emerald-400">Ease</span><small>INDIA</small></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#discovery">Find parking</a><a href="#workflow-sim">My parking</a><a href="#booking-history">Bookings</a><a href="/admin.html">For operators ↗</a></nav>
+      <div id="userAuthHeaderSection" class="flex items-center gap-2"></div>
     </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#discovery">Find parking</a><a href="#workflow-sim">My parking</a><a href="#booking-history">Bookings</a><a href="/admin.html">Operators ↗</a></nav>
   </header>
-
-  <div id="globalNotice" role="status" aria-live="polite" class="hidden fixed top-24 left-4 right-4 z-[80] max-w-3xl mx-auto rounded-xl px-4 py-3 text-sm shadow-xl"></div>
-  <div class="relative z-10 mt-24 mx-4 text-center text-xs text-amber-200">Academic demo · wallet credits and card payments are simulated · no physical ANPR or gate connection</div>
+  <div id="globalNotice" role="status" aria-live="polite" class="hidden fixed left-4 right-4 z-[80] max-w-3xl mx-auto rounded-xl px-4 py-3 text-sm shadow-xl"></div>
+  <div class="demo-banner"><span class="demo-dot"></span> Demonstration mode <span class="demo-banner-detail">· Payments and gate actions are simulated. No real money is charged.</span></div>
   <main class="relative z-10 pt-4 pb-20">
 
-    <!-- HERO SECTION -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-14 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        
-        <!-- Left Hero Text -->
-        <div class="lg:col-span-7 space-y-5 text-left">
-          
-          <!-- Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-emerald-500/30 text-emerald-400 text-xs font-bold shadow-inner">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>City-Wide Intelligent & Queue-less Parking Ecosystem</span>
+    <section class="hero-section max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="hero-copy"><p class="eyebrow">LESS SEARCHING. MORE CITY.</p><h1>Find your space.<br/><span class="text-emerald-400">Make your next move.</span></h1><p class="hero-description">Parking that fits your plans. Compare locations and hourly rates, reserve capacity, and keep your parking journey in one place.</p><div class="hero-actions"><a class="action-button" href="#discovery">Find parking <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#architecture">How it works <span aria-hidden="true">→</span></a></div><div class="hero-facts"><span><i></i> Eight Indian cities</span><span>₹ INR pricing</span><span>EV location filters</span></div></div>
+      <div class="parking-visual" role="img" aria-label="Illustration of a parking floor with an entry lane, parking spaces and an electric vehicle space. Illustrative only."><div class="visual-top"><span class="visual-caption">A SMOOTHER ARRIVAL</span><span class="visual-pill">ParkEase India</span></div><div class="parking-plan"><div class="plan-row"><div class="plan-bay"><span>A01</span><i class="car-shape"></i></div><div class="plan-bay"><span>A02</span></div><div class="plan-bay ev-bay"><span>EV</span><i class="car-shape"></i></div><div class="plan-bay"><span>A04</span></div></div><div class="plan-lane"><span>ENTRY</span><span class="lane-arrow">→ → →</span><span>EXIT ↗</span></div><div class="plan-row bottom"><div class="plan-bay"><span>B01</span></div><div class="plan-bay"><span>B02</span><i class="car-shape"></i></div><div class="plan-bay selected-bay"><span>YOUR NEXT STOP</span><b>P</b></div><div class="plan-bay"><span>B04</span></div></div></div><div class="visual-bottom"><span class="visual-icon">P</span><div><strong>A space for your next stop</strong><small>Reserve capacity. Get your exact space at arrival.</small></div></div><p class="illustration-label">Illustration · availability is shown in search results below</p></div>
+    </section>
+    <!-- SECTION 1: DESTINATION SEARCH & FACILITY DISCOVERY -->
+    <section id="discovery" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800/80">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold mb-2">
+            FIND YOUR NEXT STOP
           </div>
-
-          <!-- Main Title -->
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14]">
-            Unified Urban Parking. <br/>
-            <span class="gradient-text-emerald">Conditional Reservations.</span><br/>
-            <span class="gradient-text-cyan">Dynamic Gate Allocation.</span>
-          </h1>
-
-          <!-- Proposal Abstract Description -->
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-            ParkEase transforms fragmented urban parking across high-density hubs. Drivers reserve <strong>facility capacity</strong>, receive an exact slot at simulated entry, and pay using <strong>demo wallet credits or simulated card payment</strong>. Operators manage their own parking locations across Indian metro cities. No real money is charged and no physical gate is controlled.
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Where would you like to park?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+            Choose a city, compare current availability, and reserve a space. Listings come from registered parking operators.
           </p>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#workflow-sim" class="px-5 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all flex items-center gap-2">
-              <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>Test 13-Stage Workflow Simulator</span>
-            </a>
-            
-            <a href="#discovery" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-xl border border-slate-700 transition-colors">
-              Explore Connected Facilities
-            </a>
-          </div>
-
-          <!-- Academic Authorship -->
-          <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex flex-wrap items-center gap-3 font-mono">
-            <span>Project Proposal: <strong>UCS503P</strong></span>
-            <span>•</span>
-            <span>Submitted to: <strong>Mr. Jeelani Asif</strong></span>
-            <span>•</span>
-            <span class="text-emerald-400">Soham Kumar, Yuvraj Bhardwaj, Tanishk Batra</span>
-          </div>
-
         </div>
 
-        <!-- Right Hero Interactive Summary Card -->
-        <div class="lg:col-span-5">
-          <div class="glass-panel p-6 rounded-3xl border border-slate-700/80 shadow-2xl space-y-4">
-            
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                <span class="text-xs font-mono font-bold text-white uppercase">Active Architecture Core</span>
-              </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Express + MongoDB</span>
+        <a class="secondary-button" href="/admin.html">Manage a parking location ↗</a>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 mb-6 search-panel grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+        <label class="text-xs text-slate-300 font-bold">City<select id="cityFilter" class="form-input mt-1" onchange="refreshFacilities()"><option value="">All supported cities</option></select></label>
+        <label class="text-xs text-slate-300 font-bold">Area or location<input id="facilitySearch" class="form-input mt-1" type="search" placeholder="Try an area, landmark or location" oninput="renderFacilities()"/></label>
+        <label class="text-xs flex gap-2 items-center pb-3"><input id="evFilter" type="checkbox" onchange="renderFacilities()"/>EV locations only</label>
+        <button class="action-button" onclick="useMyLocation()">Use my location</button>
+      </div>
+      <div class="results-toolbar"><p id="facilityResultCount" role="status" aria-live="polite">Loading parking locations…</p><div><button class="text-button" onclick="clearParkingFilters()">Clear filters</button><label class="sort-control">Sort by <select id="facilitySort" onchange="renderFacilities()"><option value="recommended">Availability</option><option value="price">Price: low to high</option><option value="name">Location name</option></select></label></div></div>
+      <!-- DRIVER WORKFLOW VIEW -->
+      <div id="driverWorkflowView" class="space-y-12">
+        
+        <!-- Facilities Card Grid -->
+        <div id="facilityDiscoveryCards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+
+        <!-- SECTION 2: LIVE GARAGE FLOOR PLAN & DYNAMIC ALLOCATION HIGHLIGHT -->
+        <div id="floor-map" class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden">
+          
+          <div class="radar-sweep pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-slate-800 gap-3">
+            <div>
+              <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">EXPLORE THE PARKING FLOOR</span>
+              <h3 id="floorPlanFacilityTitle" class="text-xl font-extrabold text-white">Select a parking location</h3>
+              <p id="floorPlanFloorNum" class="text-xs text-slate-400">Floor Level 1 (20 Stalls)</p>
             </div>
 
-            <!-- Architecture Flow Badges -->
-            <div class="space-y-2.5 text-xs">
-              <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex items-start gap-3">
-                <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs mt-0.5">1</div>
-                <div>
-                  <div class="font-bold text-white">Conditional Capacity Lock</div>
-                  <div class="text-[11px] text-slate-400">Books available capacity. The physical slot is assigned only at simulated arrival.</div>
-                </div>
-              </div>
-
-              <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex items-start gap-3">
-                <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs mt-0.5">2</div>
-                <div>
-                  <div class="font-bold text-white">Dynamic Slot Allocation at Gate</div>
-                  <div class="text-[11px] text-slate-400">A simulated gate scan assigns the nearest matching free space, with EV preference.</div>
-                </div>
-              </div>
-
-              <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex items-start gap-3">
-                <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 font-bold flex items-center justify-center text-xs mt-0.5">3</div>
-                <div>
-                  <div class="font-bold text-white">ParkEase demo wallet & Timed Exit</div>
-                  <div class="text-[11px] text-slate-400">Demo credit settlement and a server-checked 15-minute exit authorization.</div>
-                </div>
+            <!-- Floor Selector Switcher -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 font-bold mr-1">Floor:</span>
+              <div id="floorPlanButtons" class="flex items-center gap-1.5">
+                <!-- Rendered by JavaScript -->
               </div>
             </div>
-
-            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-              <span class="font-mono text-emerald-400">India edition · INR pricing</span>
-              <span class="text-[11px] text-slate-500">Academic demonstration</span>
-            </div>
-
           </div>
+
+          <!-- 5 Slot Grid for Floor -->
+          <div id="floorPlanSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-500"></span> Available</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-500"></span> Occupied</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 ring-2 ring-emerald-300"></span> Your assigned space</span>
+            </div>
+            <span class="font-mono text-slate-500 text-[11px]">Database occupancy · refreshes every 30 seconds</span>
+          </div>
+
         </div>
 
       </div>
+
+      <div id="operatorAdminView" class="hidden"><a class="action-button" href="/admin.html">Open operator portal</a></div>
+
     </section>
 
     <!-- INTERACTIVE 13-STAGE WORKFLOW SIMULATOR (Core PPT Lifecycle) -->
@@ -175,13 +116,13 @@
       
       <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold">
-          INTERACTIVE PROPOSAL SIMULATOR
+          YOUR PARKING JOURNEY
         </div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          End-to-End Parking Journey (13 Stages)
+          From reservation to your next destination
         </h2>
         <p class="text-xs sm:text-sm text-slate-400">
-          Walk through the complete lifecycle from account registration to dynamic gate allocation, session tracking, and timed exit.
+          Your active reservation and parking session appear here. Follow each step when you are ready.
         </p>
       </div>
 
@@ -190,26 +131,26 @@
         
         <div class="glass-panel p-3 rounded-2xl border border-slate-800 flex flex-col items-center gap-2">
           <div id="wfStepNode_1" class="step-node active w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">1</div>
-          <div class="text-xs font-bold text-white">1. Discovery & Account</div>
-          <div class="text-[10px] text-slate-400">Vehicle Registration & Destination Search</div>
+          <div class="text-xs font-bold text-white">1. Find parking</div>
+          <div class="text-[10px] text-slate-400">Choose a city and add your vehicle</div>
         </div>
 
         <div class="glass-panel p-3 rounded-2xl border border-slate-800 flex flex-col items-center gap-2">
           <div id="wfStepNode_2" class="step-node w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-xs">2</div>
-          <div class="text-xs font-bold text-white">2. Conditional Reserve</div>
-          <div class="text-[10px] text-slate-400">Capacity Lock (No Slot Fixed)</div>
+          <div class="text-xs font-bold text-white">2. Reserve capacity</div>
+          <div class="text-[10px] text-slate-400">Your exact space is assigned at arrival</div>
         </div>
 
         <div class="glass-panel p-3 rounded-2xl border border-slate-800 flex flex-col items-center gap-2">
           <div id="wfStepNode_3" class="step-node w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-xs">3</div>
-          <div class="text-xs font-bold text-white">3. ANPR & Dynamic Slot</div>
-          <div class="text-[10px] text-slate-400">Camera Scan & Stall Assignment</div>
+          <div class="text-xs font-bold text-white">3. Arrive & park</div>
+          <div class="text-[10px] text-slate-400">Simulate entry and receive a space</div>
         </div>
 
         <div class="glass-panel p-3 rounded-2xl border border-slate-800 flex flex-col items-center gap-2">
           <div id="wfStepNode_4" class="step-node w-8 h-8 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-bold text-xs">4</div>
-          <div class="text-xs font-bold text-white">4. Billing & Timed Exit</div>
-          <div class="text-[10px] text-slate-400">Wallet FastTag & 15m Window</div>
+          <div class="text-xs font-bold text-white">4. Pay & leave</div>
+          <div class="text-[10px] text-slate-400">Demo payment and a 15-minute exit window</div>
         </div>
 
       </div>
@@ -223,7 +164,7 @@
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">Stage 5: Capacity Reserved & Locked</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">Reservation confirmed</span>
             </div>
             <span id="actResId" class="text-xs font-mono text-slate-400">RES-882194</span>
           </div>
@@ -245,7 +186,7 @@
 
           <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs text-slate-300 flex items-center gap-3">
             <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Notice: As per PPT Architecture (Section 5.3), your exact stall is not locked ahead of time. Drive to the entrance barrier for live ANPR camera allocation.</span>
+            <span>Your capacity is reserved. In this demonstration, simulate arrival to receive an exact parking space.</span>
           </div>
 
           <button onclick="simulateAnprArrival()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -259,7 +200,7 @@
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 font-mono">Stage 8 & 9: Vehicle Parked • Active Session</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 font-mono">Currently parked</span>
             </div>
             <span id="liveSessPlate" class="text-xs font-mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">DL01AB1234</span>
           </div>
@@ -299,7 +240,7 @@
           <div class="flex items-center justify-between pb-3 border-b border-slate-800">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">Stage 12: Timed Exit Authorization Active</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">Ready to leave</span>
             </div>
             <span id="exitAuthPlate" class="text-xs font-mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">DL01AB1234</span>
           </div>
@@ -320,222 +261,13 @@
 
     </section>
 
-    <!-- SECTION 1: DESTINATION SEARCH & FACILITY DISCOVERY -->
-    <section id="discovery" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800/80">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold mb-2">
-            CITY-WIDE CONNECTED OPERATORS
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Parking across Indian metro cities
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
-            Choose a city, compare current availability, and reserve a space. Listings come from registered parking operators.
-          </p>
-        </div>
-
-        <!-- Mode Toggle (Driver vs Operator Deck) -->
-        <div class="flex items-center gap-1 p-1 bg-slate-900 rounded-xl border border-slate-800">
-          <button id="btnModeDriver" onclick="toggleViewMode('driver')" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all">
-            Driver View
-          </button>
-          <button id="btnModeOperator" onclick="location.href='/admin.html'" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white bg-slate-800 transition-all">
-            Operator Admin Deck
-          </button>
-        </div>
-      </div>
-
-      <div class="glass-panel rounded-2xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-        <label class="text-xs text-slate-300 font-bold">City<select id="cityFilter" class="form-input mt-1" onchange="refreshFacilities()"><option value="">All supported cities</option></select></label>
-        <label class="text-xs text-slate-300 font-bold">Area or location<input id="facilitySearch" class="form-input mt-1" type="search" placeholder="Name or address" oninput="renderFacilities()"/></label>
-        <label class="text-xs flex gap-2 items-center pb-3"><input id="evFilter" type="checkbox" onchange="renderFacilities()"/>EV locations only</label>
-        <button class="action-button" onclick="useMyLocation()">Use my location</button>
-      </div>
-      <!-- DRIVER WORKFLOW VIEW -->
-      <div id="driverWorkflowView" class="space-y-12">
-        
-        <!-- Facilities Card Grid -->
-        <div id="facilityDiscoveryCards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Rendered dynamically by JavaScript -->
-        </div>
-
-        <!-- SECTION 2: LIVE GARAGE FLOOR PLAN & DYNAMIC ALLOCATION HIGHLIGHT -->
-        <div id="floor-map" class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl relative overflow-hidden">
-          
-          <div class="radar-sweep pointer-events-none"></div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-6 border-b border-slate-800 gap-3">
-            <div>
-              <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">Live Spatial Floor Telemetry</span>
-              <h3 id="floorPlanFacilityTitle" class="text-xl font-extrabold text-white">Select a parking location</h3>
-              <p id="floorPlanFloorNum" class="text-xs text-slate-400">Floor Level 1 (20 Stalls)</p>
-            </div>
-
-            <!-- Floor Selector Switcher -->
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400 font-bold mr-1">Floor:</span>
-              <div id="floorPlanButtons" class="flex items-center gap-1.5">
-                <!-- Rendered by JavaScript -->
-              </div>
-            </div>
-          </div>
-
-          <!-- 5 Slot Grid for Floor -->
-          <div id="floorPlanSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <!-- Rendered by JavaScript -->
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-            <div class="flex items-center gap-4">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-500"></span> Free Stall</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-500"></span> Occupied</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 ring-2 ring-emerald-300"></span> Dynamically Assigned</span>
-            </div>
-            <span class="font-mono text-slate-500 text-[11px]">Database occupancy · refreshes every 30 seconds</span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div id="operatorAdminView" class="hidden"><a class="action-button" href="/admin.html">Open operator portal</a></div>
-
-    </section>
-
     <section id="booking-history" class="max-w-7xl mx-auto px-4 sm:px-8 py-12 border-t border-slate-800"><h2 class="text-2xl font-bold mb-5">Your booking history</h2><div id="bookingHistoryContainer" class="space-y-4"><p class="text-slate-400 text-sm">Sign in to see your bookings.</p></div></section>
-    <!-- SECTION 3: CORE ARCHITECTURAL PILLARS (Section 6 of Proposal) -->
-    <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800/80">
-      
-      <div class="text-center max-w-3xl mx-auto mb-14 space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold">
-          CORE CAPABILITIES & SCIENTIFIC SPECIFICATION
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          How ParkEase Solves Urban Parking Failures
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-400">
-          Direct implementation of the 6 fundamental innovations detailed in the UCS503P project proposal.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Pillar 1: Real-time Occupancy -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold mb-4">6.1</div>
-          <h3 class="text-base font-bold text-white mb-1.5">Real-Time Occupancy Stream</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Provides unified city-wide visibility into open, occupied, and reserved parking capacity across independently operated facilities.
-          </p>
-        </div>
-
-        <!-- Pillar 2: Conditional Reservation -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold mb-4">6.2</div>
-          <h3 class="text-base font-bold text-white mb-1.5">Conditional Capacity Reservation</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Reservations are accepted only when free capacity remains. Paused or removed operator locations do not accept new bookings.
-          </p>
-        </div>
-
-        <!-- Pillar 3: Dynamic Slot Allocation -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold mb-4">6.3</div>
-          <h3 class="text-base font-bold text-white mb-1.5">Dynamic Slot Allocation at Gate</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Separates capacity booking from physical slot assignment. The exact stall is dynamically assigned on arrival to eliminate stale assignments.
-          </p>
-        </div>
-
-        <!-- Pillar 4: Customizable Preferences -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold mb-4">6.4</div>
-          <h3 class="text-base font-bold text-white mb-1.5">Vehicle & EV Preferences</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Allocates optimal stalls based on vehicle dimensions, proximity to entrance/elevators, and 150kW–350kW DC fast charging requirements.
-          </p>
-        </div>
-
-        <!-- Pillar 5: Timed Exit Window -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 font-bold mb-4">6.5</div>
-          <h3 class="text-base font-bold text-white mb-1.5">Timed Exit Window & Grace</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            After payment, the system provides a 15-minute timed authorization grace period, allowing the driver ample time to reach and exit the gate barrier.
-          </p>
-        </div>
-
-        <!-- Pillar 6: ParkEase Wallet -->
-        <div class="glass-panel p-6 rounded-2xl border border-slate-800 glass-card-hover">
-          <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 font-bold mb-4">6.6</div>
-          <h3 class="text-base font-bold text-white mb-1.5">ParkEase Demo Credit Wallet</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Frequent and local drivers link their vehicles for automatic fee deduction at exit, eliminating queues, paper tickets, and card terminal delays.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FAQ SECTION -->
-    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800/80">
-      
-      <div class="text-center mb-10 space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Frequently Asked Questions</h2>
-        <p class="text-slate-400 text-xs sm:text-sm">Architecture and operating questions about ParkEase.</p>
-      </div>
-
-      <div class="space-y-3">
-        
-        <div class="faq-item glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white hover:text-emerald-400 transition-colors">
-            <span>Why are parking slots NOT assigned before arrival?</span>
-            <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
-            As explained in Section 5.3 of our project proposal, fixing an exact physical slot hours in advance leads to stale assignments if an earlier vehicle overstays or if traffic is re-routed. By reserving facility capacity beforehand and dynamically allocating the physical slot upon ANPR entry, we guarantee an optimal, accurate stall based on live occupancy.
-          </div>
-        </div>
-
-        <div class="faq-item glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white hover:text-emerald-400 transition-colors">
-            <span>How does the conditional reservation threshold work?</span>
-            <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
-            Reservations depend on available capacity and the operator listing being active. An unpaid reservation can be cancelled from booking history. No automatic rush-hour threshold or walk-in admission is claimed.
-          </div>
-        </div>
-
-        <div class="faq-item glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-          <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white hover:text-emerald-400 transition-colors">
-            <span>What happens during the Timed Exit window?</span>
-            <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
-            After simulated card payment or demo credit settlement, the server grants a 15-minute exit authorization. Simulating exit releases the slot. Expired authorization requires revalidation and any additional demo amount.
-          </div>
-        </div>
-
-      </div>
-    </section>
-
+    <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-8 py-16"><div class="section-heading"><p class="eyebrow">PARKING, WITH A PLAN</p><h2>One journey. Four simple steps.</h2></div><div class="how-grid"><article><span>01</span><h3>Choose your location</h3><p>Filter by city or search a landmark. Compare the operator’s hourly rate and current capacity.</p></article><article><span>02</span><h3>Reserve capacity</h3><p>Choose your vehicle and estimated stay. Your exact bay is allocated when you simulate arrival.</p></article><article><span>03</span><h3>Keep track</h3><p>See your assigned space, elapsed parking time and estimated bill from My parking.</p></article><article><span>04</span><h3>Complete your visit</h3><p>Settle the simulated bill, then simulate exit within the displayed authorization window.</p></article></div></section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 py-8"><div class="operator-promo"><div><p class="eyebrow">FOR PARKING OPERATORS</p><h2>Your locations. One clear overview.</h2><p>Manage rates, availability, floors and EV capacity from a dedicated dashboard.</p></div><a class="action-button" href="/admin.html">Open operator portal ↗</a></div></section>
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-8 py-16"><div class="section-heading"><p class="eyebrow">GOOD TO KNOW</p><h2>A little clarity before you park.</h2></div><div class="help-accordion"><details><summary>Does a reservation select a particular bay?</summary><p>No. A reservation holds capacity at the location. Your exact bay is assigned during simulated arrival, using available spaces and your vehicle’s EV preference.</p></details><details><summary>Are payments and gate actions real?</summary><p>No. This is an academic demonstration. Wallet top-ups and card payments use simulated amounts, and entry and exit buttons do not operate physical cameras or barriers.</p></details><details><summary>How is my parking bill calculated?</summary><p>The operator’s hourly rate is saved with your booking. The final demo bill uses actual parking duration; the estimate shown before booking is a guide.</p></details><details><summary>What if I miss the exit window?</summary><p>Return to My parking to revalidate payment. The server checks the expired authorization and calculates any additional simulated amount before granting another exit window.</p></details></div></section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/80 py-10 px-4 sm:px-8 text-xs text-slate-400">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <span class="font-bold text-white">ParkEase — UCS503P Project Proposal</span> • Thapar Institute of Engineering and Technology
-      </div>
-      <div class="text-[11px] text-slate-500 font-mono">
-        Soham Kumar • Yuvraj Bhardwaj • Tanishk Batra
-      </div>
-    </div>
-  </footer>
-
+  <footer class="site-footer"><div class="max-w-7xl mx-auto px-4 sm:px-8"><div class="footer-top"><div><a class="footer-brand" href="/">Park<span class="text-emerald-400">Ease</span></a><p>Make room for what’s next.</p></div><nav aria-label="Footer"><a href="#discovery">Find parking</a><a href="/admin.html">Operators</a><a href="/project.html">About the project</a><a href="#faq">Help</a></nav></div><div class="footer-bottom"><span>India · INR pricing · Academic demonstration</span><span>UCS503P · Thapar Institute · Yuvraj, Soham & Tanishk</span></div></div></footer>
   <!-- =======================================================
        MODAL 1: AUTHENTICATION (LOGIN & REGISTER)
        ======================================================= -->
@@ -572,14 +304,14 @@
         <label class="block text-xs font-bold text-slate-300">Password<input id="regPasswordInput" type="password" minlength="8" maxlength="72" autocomplete="new-password" required class="form-input mt-1"/></label>
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-0.5">Full Name</label>
-          <input id="regNameInput" type="text" placeholder="Yuvraj Bhardwaj" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
+          <input id="regNameInput" type="text" placeholder="Your full name" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-0.5">Email</label>
-          <input id="regEmailInput" type="email" placeholder="yuvraj@thapar.edu" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
+          <input id="regEmailInput" type="email" placeholder="you@example.com" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"/>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-0.5">Vehicle License Plate (for ANPR Entry)</label>
+          <label class="block text-xs font-bold text-slate-300 mb-0.5">Vehicle registration number</label>
           <input id="regPlateInput" type="text" placeholder="DL01AB1234" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono font-bold text-xs uppercase"/>
         </div>
         <div id="regEvRow" class="flex items-center gap-2 pt-1">
@@ -587,7 +319,7 @@
           <label for="regIsEvCheckbox" class="text-xs text-slate-300 font-semibold">Electric vehicle (prefer an EV space)</label>
         </div>
         <button type="submit" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-emerald-500/20">
-          Create Account & Vehicle Profile
+          Create account
         </button>
       </form>
 
@@ -700,14 +432,14 @@
       </button>
 
       <div>
-        <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">Stage 3 & 4: Capacity Reservation</span>
+        <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">REVIEW YOUR RESERVATION</span>
         <h3 id="capModalFacilityName" class="text-2xl font-black text-white">Select a parking location</h3>
-        <p class="text-xs text-slate-400 mt-0.5">Conditional quota lock without pre-assigning fixed physical slots.</p>
+        <p class="text-xs text-slate-400 mt-0.5">Reserve capacity at this location. Your exact space is assigned at simulated arrival.</p>
       </div>
 
       <div class="p-3 bg-slate-900/90 rounded-2xl border border-slate-800 text-xs space-y-2">
         <div class="flex justify-between text-slate-400">
-          <span>Active Vehicle (ANPR Match):</span>
+          <span>Your vehicle</span>
           <select id="bookingVehicleSelect" aria-label="Booking vehicle" class="form-input"><option value="">Select vehicle</option></select>
         </div>
         <div class="flex justify-between text-slate-400">
@@ -722,7 +454,7 @@
 
       <div class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-300">Estimated Duration</label>
-        <select id="capDurationSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs font-semibold">
+        <select onchange="updateBookingEstimate()" id="capDurationSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs font-semibold">
           <option value="2">2 Hours (Standard)</option>
           <option value="4">4 Hours (Extended)</option>
           <option value="8">8 Hours (Full Day)</option>
@@ -730,9 +462,10 @@
       </div>
 
       <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-[11px] text-slate-300">
-        💡 <strong>Key Architectural Rule:</strong> Your reservation guarantees parking capacity. The exact physical stall will be dynamically allocated by the ANPR camera when you arrive at the entrance gate.
+        Your reservation holds capacity, not a particular bay. No booking fee is charged in this demonstration. Your final simulated bill uses the actual parking duration.
       </div>
 
+      <div class="estimate-row"><span>Estimated parking cost<small>Actual duration determines the final demo bill.</small></span><strong id="bookingCostEstimate">—</strong></div>
       <button onclick="confirmCapacityReservation()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40">
         Confirm Capacity & Generate Reservation
       </button>
@@ -755,9 +488,9 @@
 
       <div class="text-center space-y-1">
         <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold border border-emerald-500/30">
-          ENTRANCE ANPR CAMERA LIVE FEED • OCR GATE 01
+          SIMULATED ENTRY · NO CAMERA CONNECTED
         </span>
-        <h3 class="text-xl font-black font-mono text-white">VEHICLE ARRIVAL SCAN</h3>
+        <h3 class="text-xl font-black font-mono text-white">Confirm your arrival</h3>
       </div>
 
       <div class="space-y-3 bg-slate-950/80 p-4 rounded-2xl border border-emerald-500/30 text-xs font-mono">
@@ -794,7 +527,7 @@
       </button>
 
       <div>
-        <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">Stage 10 & 11: Billing & Payment</span>
+        <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">REVIEW YOUR DEMO BILL</span>
         <h3 class="text-2xl font-black text-white">Parking Session Checkout</h3>
         <p class="text-xs text-slate-400 mt-0.5">Choose demo wallet credits or a simulated card payment. No real charge occurs.</p>
       </div>

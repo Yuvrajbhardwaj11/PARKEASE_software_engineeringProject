@@ -1,5 +1,13 @@
 # ParkEase India V2
 
+Live customer website: https://parkease-india-v2.vercel.app/
+
+Live operator dashboard: https://parkease-india-v2.vercel.app/admin.html
+
+The refined interface puts parking discovery first, with clearer booking steps, mobile navigation, price sorting, map links, reservation estimates, retry states and operator location search. See `docs/DEPLOYMENT.md` for the configured hosting details.
+
+![Customer website](docs/screenshots/landing-desktop.png)
+
 This is a complete new version. It uses the supplied `parkeaselanding.html` as the main frontend and adapts `indexparkease.html` into a project information page. The previous working application, its files and https://parkease-blue.vercel.app remain unchanged.
 
 ## What is included
@@ -16,7 +24,7 @@ Wallet top-ups and card payments are simulations. No real money is charged. ANPR
 
 ## Separation from the working version
 
-Use a NEW Vercel project, such as `parkease-india-v2`. Never link this directory to the existing `parkease` project. Check the linked project name before each deployment.
+The new Vercel project is `parkease-india-v2`. Never link this directory to the existing `parkease` project. Check the linked project name before each deployment.
 
 The backend uses the separate MongoDB database `parkease_india_v2` by default, even when the URI names another database. `MONGO_DB_NAME=parkease` is explicitly rejected to protect the previous data. You may use the same Atlas cluster with a database user authorized for the new database. Existing accounts and parking records are not migrated or altered.
 
@@ -66,7 +74,9 @@ Operator data is scoped to the signed-in operator. A driver cannot administer lo
 
 ## New Vercel deployment
 
-Follow the separate-project instructions below. No deployment credentials are bundled.
+The separate project is already configured and live. Use `Deploy-Vercel.cmd` from the existing linked folder for later updates; its guard rejects a different project. When using an extracted copy, link it to the new project first. No deployment credentials are bundled.
+
+The commands below document a fresh setup; do not recreate a project that already exists.
 
 ```powershell
 npx.cmd vercel login
@@ -121,7 +131,7 @@ $env:BASE_URL='https://your-new-india-project.vercel.app'
 node scripts/test-api.mjs
 ```
 
-The script creates synthetic demo users and parking locations. Use a demonstration database. The new V2 cloud deployment is not claimed until it has been separately configured and verified. Local test credentials are generated only for isolated test runs and are not deployed accounts.
+The script creates synthetic demo users and parking locations. Use a demonstration database. The independent V2 production deployment is live. Its API and customer/operator browser workflows were verified against the separate V2 database. Local test credentials are generated only for isolated test runs and are not deployed accounts.
 
 Future work: verified operator onboarding, abuse controls, reservation expiry, production payment reconciliation, hardware integration, real notifications, comprehensive load/failure testing and full accessibility audit.
 
