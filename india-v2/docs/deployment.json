@@ -1,0 +1,15 @@
+{
+  "project": "parkease-india-v2",
+  "customerUrl": "https://parkease-india-v2.vercel.app/",
+  "operatorUrl": "https://parkease-india-v2.vercel.app/admin.html",
+  "deploymentId": "dpl_BDQHugjn48osNsXYVQeEXVcVqobz",
+  "readyState": "READY",
+  "nodeVersion": "22.x",
+  "database": "parkease_india_v2",
+  "localApiChecks": 69,
+  "productionApiChecks": 67,
+  "productionBrowserWorkflows": "passed",
+  "finalResponsiveAndRecoveryChecks": "passed",
+  "payments": "simulated",
+  "githubPublication": "committed locally; GitHub sign-in required to push"
+}

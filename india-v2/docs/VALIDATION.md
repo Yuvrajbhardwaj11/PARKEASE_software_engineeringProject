@@ -11,3 +11,5 @@
 The previous application source and the two supplied HTML originals still match all 87 hashes recorded before V2 work. The local replica-set test also preserved an original-database sentinel.
 
 Payments and physical entry/exit remain simulated. These checks do not establish production payment processing, legal operator verification, hardware integration, load capacity or a complete accessibility audit.
+
+Final production checks also passed for recovery after a failed initial API request, restoration of all eight city options, no horizontal overflow at 320/390/768/1280/1440px, immediate Escape dialog dismissal, API response headers and live project links.
