@@ -22,6 +22,8 @@ GitHub Pages hosts the static project website. The backend remains hosted on Ver
 
 ## Tap-to-open diagram gallery
 
-The eight diagram cards contain PNG previews: the seven original PDFs under main/Docs/Diagrams plus the final deployment diagram under main/deployment. Tap a preview to open the full PNG, zoom, scroll, switch diagrams or open the original PDF. Escape closes the viewer. PNG/PDF links also work without JavaScript.
+The eight diagram cards contain PNG previews: the seven original PDFs under main/Docs/Diagrams plus the final deployment diagram under main/deployment. Tap a diagram name to open the full PNG, zoom, scroll, switch diagrams or open the original PDF. Escape closes the viewer. PNG/PDF links also work without JavaScript.
 
 assets/diagrams/manifest.json records the source main commit, original paths and PDF checksums. Copies preserve the original PDF bytes; no main-branch source diagrams were changed.
+
+Only the underlined diagram names open the viewer. Previews are static images; full-PNG and original-PDF links remain separate. Card footers are aligned across each row.
