@@ -1,12 +1,16 @@
-# ParkEase India V2
+# ParkEase - Source Code
 
 Live customer website: https://parkease-india-v2.vercel.app/
 
 Live operator dashboard: https://parkease-india-v2.vercel.app/admin.html
 
-The refined interface puts parking discovery first, with clearer booking steps, mobile navigation, price sorting, map links, reservation estimates, retry states and operator location search. See `docs/DEPLOYMENT.md` for the configured hosting details.
+The refined interface puts parking discovery first, with clearer booking steps, mobile navigation, price sorting, map links, reservation estimates, retry states and operator location search. See the [deployment guide](../deployment/README.md) for the configured hosting details.
 
-![Customer website](docs/screenshots/landing-desktop.png)
+![Latest customer deployment](client/assets/deployment/landing-desktop.png)
+
+![Latest operator deployment](client/assets/deployment/operator-desktop.png)
+
+[All current desktop/mobile screenshots](../deployment/README.md#latest-deployment-screenshots) · [Editable deployment diagram](../deployment/ParkEase_Deployment_Diagram.drawio) · [Diagram PDF](../deployment/ParkEase_Deployment_Diagram.pdf)
 
 This is a complete new version. It uses the supplied `parkeaselanding.html` as the main frontend and adapts `indexparkease.html` into a project information page. The previous working application, its files and https://parkease-blue.vercel.app remain unchanged.
 
@@ -28,7 +32,7 @@ The new Vercel project is `parkease-india-v2`. Never link this directory to the 
 
 The backend uses the separate MongoDB database `parkease_india_v2` by default, even when the URI names another database. `MONGO_DB_NAME=parkease` is explicitly rejected to protect the previous data. You may use the same Atlas cluster with a database user authorized for the new database. Existing accounts and parking records are not migrated or altered.
 
-The original source files were checked against hashes captured before this work. The two supplied desktop HTML files were also left unchanged. See `docs/PRESERVATION.md`.
+The original source files were checked against hashes captured before this work. The two supplied desktop HTML files were also left unchanged. The original root project folders are preserved. See the [deployment guide](../deployment/README.md).
 
 ## Local setup
 
@@ -90,7 +94,7 @@ Set `MONGO_URI`, `MONGO_DB_NAME`, `JWT_SECRET`, `DEMO_API_KEY` and `NODE_ENV=pro
 npx.cmd vercel --prod
 ```
 
-When importing this repository version through GitHub, use `india-v2` as Root Directory for the NEW Vercel project. Do not change the original project's settings, domains or production branch.
+When importing this repository version through GitHub, use `source-code` as Root Directory for the NEW Vercel project. Do not change the original project's settings, domains or production branch.
 
 ## API overview
 
@@ -137,6 +141,6 @@ Future work: verified operator onboarding, abuse controls, reservation expiry, p
 
 ## Repository publication
 
-The new source belongs under `india-v2/`. GitHub README and project information updates are prepared on `codex/parkease-india-v2`, preserving the previous implementation. Do not merge or connect that branch to the old production project when setting up the new deployment.
+The final source belongs under `source-code/`. The repository keeps the previous root client/server code and original project materials intact. Import `source-code` as the Root Directory when configuring a new GitHub-backed Vercel project. The existing deployment is updated separately by CLI.
 
 References: [Vercel project commands](https://vercel.com/docs/cli/project), [Vercel linking](https://vercel.com/docs/cli/link), [MongoDB transactions](https://www.mongodb.com/docs/manual/core/transactions/).

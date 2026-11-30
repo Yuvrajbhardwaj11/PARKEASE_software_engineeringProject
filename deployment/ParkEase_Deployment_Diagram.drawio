@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="parkease-production" name="Production deployment">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vercel-boundary" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=4;fillColor=#F6FAF8;strokeColor=#80AA99;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="342" y="140" width="715" height="500" />
+        </mxCell>
+        <mxCell id="deployment-boundary" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=8;fillColor=#F2F5FA;strokeColor=#CAD4E1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="660" width="1415" height="230" />
+        </mxCell>
+        <mxCell id="title" value="ParkEase / Production deployment" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=34;fontColor=#162B47;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="37" width="1000" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Logical nodes, deployed artifacts and data connections" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;fontColor=#60738A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="86" width="1000" height="30" />
+        </mxCell>
+        <mxCell id="verification" value="VERIFIED LIVE: 30 NOV 2026" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1122" y="58" width="320" height="25" />
+        </mxCell>
+        <mxCell id="vercel-label" value="VERCEL CLOUD  /  parkease-india-v2" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;fontColor=#245B48;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="365" y="157" width="650" height="26" />
+        </mxCell>
+        <mxCell id="vercel-url" value="Production: parkease-india-v2.vercel.app" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#4F6E60;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="365" y="181" width="650" height="20" />
+        </mxCell>
+        <mxCell id="pipeline-title" value="DEPLOYMENT PATH  /  MANUAL CLI FLOW" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#385B87;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="678" width="1000" height="25" />
+        </mxCell>
+        <mxCell id="pipeline-description" value="GitHub stores the code. Automatic GitHub-to-Vercel deployment is not configured by this diagram." style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=12;fontColor=#5E7088;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="703" width="1300" height="20" />
+        </mxCell>
+        <mxCell id="driver" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;DEVICE / HTTPS CLIENT&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Driver browser&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Find parking and register vehicles&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Reserve, view sessions and history&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Simulate payment and exit&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#EFF6FF;strokeColor=#93B4DA;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="200" width="235" height="145" />
+        </mxCell>
+        <mxCell id="operator" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;DEVICE / HTTPS CLIENT&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Operator browser&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Create and edit owned locations&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Set INR rates, floors and EV spaces&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Archive and restore listings&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#EFF6FF;strokeColor=#93B4DA;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="385" width="235" height="145" />
+        </mxCell>
+        <mxCell id="frontend" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;DEPLOYED ARTIFACTS&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Static frontend&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;/  Customer website&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;/admin.html  Operator dashboard&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;/project.html  Project information&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Compiled CSS, JavaScript and images&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#FFFFFF;strokeColor=#9CABBF;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380" y="205" width="270" height="170" />
+        </mxCell>
+        <mxCell id="api" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;SERVERLESS / NODE 22&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Node.js API function&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;api/index.js -&amp;gt; Express application&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;/api/*  JSON endpoints&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;JWT + bcrypt account access&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Operator / customer ownership checks&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Mongoose database transactions&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Reservations, sessions and billing&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#FFFFFF;strokeColor=#6C9F90;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="205" width="270" height="215" />
+        </mxCell>
+        <mxCell id="clientstate" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;CLIENT-SIDE STATE&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Browser behavior&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;JWT held in sessionStorage&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Availability refresh: every 30 sec&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Optional browser geolocation&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;No WebSocket or hardware link&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#F8FAFC;strokeColor=#BCC7D5;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="380" y="420" width="270" height="160" />
+        </mxCell>
+        <mxCell id="config" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;VERCEL ENVIRONMENT&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Production configuration&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Private: MONGO_URI, JWT_SECRET,&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;DEMO_API_KEY  |  NODE_ENV=production&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;MONGO_DB_NAME=parkease_india_v2&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#F0F7F3;strokeColor=#A0B9AA;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="755" y="472" width="270" height="143" />
+        </mxCell>
+        <mxCell id="atlas" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;MANAGED DATABASE / TLS&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;MongoDB Atlas&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Database: parkease_india_v2&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;users, vehicles, facilities, slots&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;reservations, sessions, payments&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Persistent records and transactions&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Same Atlas cluster; separate database&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#F0F8F4;strokeColor=#659C86;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="210" width="335" height="240" />
+        </mxCell>
+        <mxCell id="previous" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;SEPARATE / NO MIGRATION&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Previous system preserved&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;parkease-blue.vercel.app&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Original database: parkease&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;No writes or data migration from this work&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#F7F8FA;strokeColor=#B2BCC9;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1110" y="490" width="335" height="143" />
+        </mxCell>
+        <mxCell id="github" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;SOURCE CONTROL&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;GitHub repository&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;PARKEASE_software_engineeringProject&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Application folder: source-code/&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Protected project folders retained&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#FFFFFF;strokeColor=#A0AFC2;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="727" width="285" height="145" />
+        </mxCell>
+        <mxCell id="checkout" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;MANUAL DEPLOYMENT&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Developer checkout / CLI&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Review and build source-code/&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Vercel CLI authenticated to new project&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;vercel --prod  (explicit deployment)&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#FFFFFF;strokeColor=#A0AFC2;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="440" y="727" width="270" height="145" />
+        </mxCell>
+        <mxCell id="build" value="&lt;div style=&quot;font-size:10px;color:#5D748C;font-weight:bold&quot;&gt;BUILD AND PUBLISH&lt;/div&gt;&lt;div style=&quot;font-size:19px;font-weight:bold;margin-top:8px;margin-bottom:12px&quot;&gt;Vercel build stage&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Install build + server dependencies&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;npm run build -&amp;gt; client/dist&lt;/div&gt;&lt;div style=&quot;font-size:12.5px;line-height:21px;color:#485E76&quot;&gt;Publish static assets + API function&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=10;align=left;verticalAlign=top;spacingTop=14;spacingLeft=17;spacingRight=10;fillColor=#FFFFFF;strokeColor=#A0AFC2;fontColor=#23344C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="727" width="280" height="145" />
+        </mxCell>
+        <mxCell id="driver-static" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#21765D;endArrow=block;endFill=1;exitX=1;exitY=0.455;entryX=0;entryY=0.359;" edge="1" parent="1" source="driver" target="frontend">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="285" y="266" />
+            <mxPoint as="targetPoint" x="380" y="266" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="driver-static-label" value="HTTPS" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="239" width="130" height="40" />
+        </mxCell>
+        <mxCell id="operator-static" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#21765D;endArrow=block;endFill=1;exitX=1;exitY=0.455;entryX=0;entryY=0.747;" edge="1" parent="1" source="operator" target="frontend">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="285" y="451" />
+            <mxPoint as="targetPoint" x="380" y="332" />
+            <Array as="points">
+              <mxPoint x="325" y="451" />
+              <mxPoint x="325" y="332" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="operator-static-label" value="HTTPS" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="292" y="363" width="130" height="40" />
+        </mxCell>
+        <mxCell id="static-api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#21765D;endArrow=block;endFill=1;exitX=1;exitY=0.441;entryX=0;entryY=0.349;" edge="1" parent="1" source="frontend" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="650" y="280" />
+            <mxPoint as="targetPoint" x="755" y="280" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="static-api-label" value="/api/*&lt;br&gt;+ JWT" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="672" y="234" width="130" height="40" />
+        </mxCell>
+        <mxCell id="api-db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#21765D;endArrow=block;endFill=1;exitX=1;exitY=0.442;entryX=0;entryY=0.375;" edge="1" parent="1" source="api" target="atlas">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1025" y="300" />
+            <mxPoint as="targetPoint" x="1110" y="300" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-db-label" value="TLS" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1048" y="273" width="130" height="40" />
+        </mxCell>
+        <mxCell id="config-api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#789185;endArrow=block;endFill=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="config" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="890" y="472" />
+            <mxPoint as="targetPoint" x="890" y="420" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="git-checkout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#416FA6;endArrow=block;endFill=1;dashed=1;exitX=1;exitY=0.435;entryX=0;entryY=0.435;" edge="1" parent="1" source="github" target="checkout">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="335" y="790" />
+            <mxPoint as="targetPoint" x="440" y="790" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="git-checkout-label" value="clone / pull" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#416FA6;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="345" y="763" width="130" height="40" />
+        </mxCell>
+        <mxCell id="checkout-build" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#416FA6;endArrow=block;endFill=1;dashed=1;exitX=1;exitY=0.435;entryX=0;entryY=0.435;" edge="1" parent="1" source="checkout" target="build">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="710" y="790" />
+            <mxPoint as="targetPoint" x="820" y="790" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="checkout-build-label" value="CLI upload" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#416FA6;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="720" y="763" width="130" height="40" />
+        </mxCell>
+        <mxCell id="build-runtime" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#416FA6;endArrow=block;endFill=1;dashed=1;exitX=0.5;exitY=0;entryX=0.864;entryY=1;" edge="1" parent="1" source="build" target="vercel-boundary">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="960" y="727" />
+            <mxPoint as="targetPoint" x="960" y="640" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="build-runtime-label" value="publish artifacts" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#416FA6;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="976" y="660" width="130" height="40" />
+        </mxCell>
+        <mxCell id="scope-label" value="SCOPE" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#21765D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="920" width="70" height="22" />
+        </mxCell>
+        <mxCell id="scope" value="Wallet/card settlement and entry/exit are simulated. No payment gateway, ANPR camera or barrier is connected." style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontColor=#4A6078;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="918" width="1300" height="28" />
+        </mxCell>
+        <mxCell id="legend" value="Solid green = runtime request/data path     Dashed blue = source/build/publish flow     Gray dashed = private configuration" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontColor=#62758C;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="952" width="1400" height="24" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

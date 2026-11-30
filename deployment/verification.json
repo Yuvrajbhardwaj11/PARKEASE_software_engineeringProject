@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-11-30T18:01:40.605Z",
+  "applicationFolder": "source-code",
+  "liveUrl": "https://parkease-india-v2.vercel.app/",
+  "screenshots": 6,
+  "temporaryScreenshotRecordsRemoved": true,
+  "diagram": {
+    "nativeDrawio": true,
+    "connectedEditableEdges": 8,
+    "pdfPages": 1,
+    "pdfVisuallyReviewed": true
+  },
+  "checks": [
+    "Node build passed",
+    "Source project page and compiled project gallery passed",
+    "All screenshot/diagram images load",
+    "PDF downloads pass",
+    "390px and 1440px project layouts have no horizontal overflow",
+    "Existing runtime application code is unchanged by the directory rename"
+  ],
+  "preservedRootFolders": [
+    "Docs",
+    "Proposal",
+    "Prototype",
+    "journal",
+    "client",
+    "server"
+  ],
+  "preservedLatestRootIndexDeletion": true
+}
