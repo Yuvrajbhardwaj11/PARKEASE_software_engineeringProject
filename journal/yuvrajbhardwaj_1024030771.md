@@ -113,7 +113,7 @@
 * Tested deployment readiness and correct project linking.
 
 ### 23 November - 24 November
-* Deployed ParkEase India V2 on Vercel using the Vercel CLI.
+* Deployed ParkEase on Vercel using the Vercel CLI.
 * Configured production environment variables for database access, JWT authentication and demo APIs.
 * Connected the application to a separate MongoDB Atlas database, preserving the earlier version.
 * Reviewed the deployed customer and operator interfaces, including simulated payment and entry/exit flows.
