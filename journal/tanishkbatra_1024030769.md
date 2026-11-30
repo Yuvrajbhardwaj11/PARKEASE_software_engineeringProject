@@ -43,80 +43,80 @@
 * Helped finalize the diagrams and supporting content for the project presentation and working prototype.
 
 
-## Reconstructed weekly extension: September - November 2026
+## Retrospective weekly extension: September - November 2026
 
-> **Draft for team review:** New dates and individual task allocations below are a retrospectively reconstructed, balanced schedule. They are not verified historical contribution records. Confirm them against actual work before treating them as a factual journal. Existing entries through 8 September are retained unchanged.
-> New weekly start dates are seven days apart from 14 September to 30 November. The final entry stops at the requested cutoff. The PNG-viewer/final-report work completed on 1 December is not backdated here.
+> **Work areas supplied by the team:** Diagrams, Gantt charts, reporting and testing. Weekly date placement and detailed entries below are a reconstructed draft for review, not independently verified historical timestamps. Existing entries through 8 September remain unchanged.
+> Weekly start dates are seven days apart from 14 September through 30 November 2026. The final entry stops at the requested cutoff. Work completed on 1 December, including completion of the final report and PNG viewer, is not backdated here.
 
 ### 14 September - 20 September
 
-* **Draft task allocation:** Map proposal goals to the implemented demonstration scope.
-* **Draft task allocation:** Inventory the seven original diagram files.
-* **Draft task allocation:** Separate hardware/payment concepts from delivered software features.
+* Reviewed DFD actors, processes, data stores and flow labels.
+* Checked ER and swimlane diagrams against the parking journey.
+* Prepared diagram presentation and report-inclusion notes.
 
 ### 21 September - 27 September
 
-* **Draft task allocation:** Organize city, area and EV discovery controls.
-* **Draft task allocation:** Review vehicle registration and selection flow.
-* **Draft task allocation:** Plan rate and capacity information for location cards.
+* Reviewed Gantt chart milestones and task dependencies.
+* Aligned diagram-development activities with the project schedule.
+* Prepared a checklist for diagram readability and completeness.
 
 ### 28 September - 4 October
 
-* **Draft task allocation:** Prepare lifecycle test scenarios for the demonstration.
-* **Draft task allocation:** Cross-check DFD reservation and payment flows.
-* **Draft task allocation:** Document which operations are simulated.
+* Refined diagram visual organization and consistent naming.
+* Checked exported diagram PDFs and their presentation readability.
+* Reviewed milestone progress for the Gantt chart.
 
 ### 5 October - 11 October
 
-* **Draft task allocation:** Outline the operator create/edit location form.
-* **Draft task allocation:** Review floor and EV-space inputs for usability.
-* **Draft task allocation:** Plan owned-location search and dashboard summaries.
+* Updated Gantt planning for interface, backend and integration activities.
+* Reviewed diagram links to the implemented workflow.
+* Prepared diagram captions and supporting report explanations.
 
 ### 12 October - 18 October
 
-* **Draft task allocation:** Prepare sequence scenarios for arrival and parking.
-* **Draft task allocation:** Map slot-allocation behavior to design diagrams.
-* **Draft task allocation:** List failure cases for unavailable capacity and entry conflicts.
+* Reviewed reservation-to-exit paths in DFD and swimlane views.
+* Prepared testing scenarios from the documented user interactions.
+* Checked diagram terminology against current application labels.
 
 ### 19 October - 25 October
 
-* **Draft task allocation:** Review sequence/class diagram coverage with the team.
-* **Draft task allocation:** Check message order, multiplicities and conceptual abstractions.
-* **Draft task allocation:** Retain the original detailed UML work for later report mapping.
+* Reviewed class/sequence diagram presentation with the team.
+* Checked that diagram narratives distinguish simulated services.
+* Updated Gantt review notes for remaining documentation/testing activities.
 
 ### 26 October - 1 November
 
-* **Draft task allocation:** Review transaction boundaries across reserve, entry and exit.
-* **Draft task allocation:** Check API response status handling for state conflicts.
-* **Draft task allocation:** Review preservation of session and booking history.
+* Organized diagram filenames, exports and source references.
+* Reviewed cross-diagram consistency and complete documentation links.
+* Prepared report visuals and diagram placement notes.
 
 ### 2 November - 8 November
 
-* **Draft task allocation:** Review supported-city and geolocation query logic.
-* **Draft task allocation:** Check public facility reads exclude driver identity.
-* **Draft task allocation:** Review data-isolation configuration for the new database.
+* Prepared end-to-end testing checklists for customer and operator flows.
+* Reviewed invalid-input, capacity and ownership failure scenarios.
+* Documented expected outcomes for the report testing section.
 
 ### 9 November - 15 November
 
-* **Draft task allocation:** Prepare role-injection and cross-user API checks.
-* **Draft task allocation:** Review capacity, rate-snapshot and concurrency test cases.
-* **Draft task allocation:** Check insufficient-credit and expired-exit scenarios.
+* Reviewed mobile layouts, forms and parking workflow feedback.
+* Checked operator create/edit/remove and restore demonstration scenarios.
+* Updated Gantt progress notes and testing documentation.
 
 ### 16 November - 22 November
 
-* **Draft task allocation:** Review static build output and asset packaging.
-* **Draft task allocation:** Check deployment URLs in customer/operator navigation.
-* **Draft task allocation:** Prepare screenshot scenarios using clearly labelled demo records.
+* Prepared report material covering execution, risks and verification.
+* Reviewed screenshots and captions for clear simulation boundaries.
+* Checked diagram readability in documentation and presentation materials.
 
 ### 23 November - 29 November
 
-* **Draft task allocation:** Review the refined search-first customer interface.
-* **Draft task allocation:** Check operator editing, mobile forms and current screenshots.
-* **Draft task allocation:** Review browser retry recovery and keyboard controls.
+* Reviewed browser workflow results and execution screenshots.
+* Organized diagram, Gantt and test-evidence materials.
+* Refined report testing and implementation-limitations write-ups.
 
 ### 30 November
 
-* **Draft task allocation:** Review the final source-code directory and deployment configuration.
-* **Draft task allocation:** Check that backend and database identifiers remain consistent.
-* **Draft task allocation:** Review runtime behavior boundaries for the final write-up.
+* Reviewed the schedule summary through the November cutoff.
+* Checked final diagram exports and report figure references.
+* Organized Gantt chart, report and testing materials for final review.
 

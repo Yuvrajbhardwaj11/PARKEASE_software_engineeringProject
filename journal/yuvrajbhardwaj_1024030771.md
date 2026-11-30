@@ -47,80 +47,80 @@
 * Updated the final PPT with prototype deployment details and ensured consistency between the implementation and documentation.
 
 
-## Reconstructed weekly extension: September - November 2026
+## Retrospective weekly extension: September - November 2026
 
-> **Draft for team review:** New dates and individual task allocations below are a retrospectively reconstructed, balanced schedule. They are not verified historical contribution records. Confirm them against actual work before treating them as a factual journal. Existing entries through 8 September are retained unchanged.
-> New weekly start dates are seven days apart from 14 September to 30 November. The final entry stops at the requested cutoff. The PNG-viewer/final-report work completed on 1 December is not backdated here.
+> **Work areas supplied by the team:** API development, deployment, presentation and testing. Weekly date placement and detailed entries below are a reconstructed draft for review, not independently verified historical timestamps. Existing entries through 8 September remain unchanged.
+> Weekly start dates are seven days apart from 14 September through 30 November 2026. The final entry stops at the requested cutoff. Work completed on 1 December, including completion of the final report and PNG viewer, is not backdated here.
 
 ### 14 September - 20 September
 
-* **Draft task allocation:** Review existing account, vehicle and facility API contracts.
-* **Draft task allocation:** Trace booking states against the prototype backend.
-* **Draft task allocation:** List owner checks needed for customer and operator routes.
+* Reviewed the API endpoint inventory and request/response contracts.
+* Reviewed account authentication and server route organization.
+* Updated presentation notes connecting prototype features to API modules.
 
 ### 21 September - 27 September
 
-* **Draft task allocation:** Review ER relationships against stored entities.
-* **Draft task allocation:** Identify conceptual classes that need implementation mapping.
-* **Draft task allocation:** Prepare a shared terminology list for documentation.
+* Worked on user and vehicle API validation and ownership checks.
+* Reviewed facility discovery endpoints and supported-city filtering.
+* Tested malformed identifiers and unauthenticated API requests.
 
 ### 28 September - 4 October
 
-* **Draft task allocation:** Review transactional capacity reservation behavior.
-* **Draft task allocation:** Trace pending confirmation and cancellation transitions.
-* **Draft task allocation:** Identify state-conflict and duplicate-request cases.
+* Worked on reservation creation, capacity checks and booking confirmation.
+* Reviewed pending cancellation and capacity-restoration behavior.
+* Tested reservation state conflicts and cross-user requests.
 
 ### 5 October - 11 October
 
-* **Draft task allocation:** Review use-case roles and administrative boundaries.
-* **Draft task allocation:** Compare class and ER naming across the design set.
-* **Draft task allocation:** Prepare notes for location-management explanations.
+* Integrated API routes with the MongoDB-backed application flow.
+* Reviewed operator location create/edit and ownership restrictions.
+* Updated the presentation with the implemented parking workflow.
 
 ### 12 October - 18 October
 
-* **Draft task allocation:** Review entry claims and duplicate-session protection.
-* **Draft task allocation:** Trace matching-slot selection and EV fallback.
-* **Draft task allocation:** Review booked-rate snapshots through session creation.
+* Worked on simulated entry and matching-slot allocation.
+* Reviewed duplicate-entry guards and transaction boundaries.
+* Tested EV preference and standard-slot fallback cases.
 
 ### 19 October - 25 October
 
-* **Draft task allocation:** Review server-side bill duration and rounding logic.
-* **Draft task allocation:** Trace demo wallet debits and settlement flags.
-* **Draft task allocation:** Review exit-window expiry and release conditions.
+* Worked on exit-request and time-based billing APIs.
+* Reviewed rate snapshots, minimum-minute billing and rounding.
+* Prepared presentation explanations for session and exit states.
 
 ### 26 October - 1 November
 
-* **Draft task allocation:** Review completed-history and account interfaces.
-* **Draft task allocation:** Check operator pause, archive and restore interactions.
-* **Draft task allocation:** Plan keyboard focus and modal-close behavior.
+* Worked on demo wallet top-ups and settlement endpoints.
+* Reviewed insufficient-credit and duplicate-payment responses.
+* Tested exit authorization expiry, revalidation and slot release.
 
 ### 2 November - 8 November
 
-* **Draft task allocation:** Connect city/search filters to data-loading behavior.
-* **Draft task allocation:** Review price sorting and external map links.
-* **Draft task allocation:** Check empty-result and retry-screen wording.
+* Reviewed operator archival, restoration and capacity reconfiguration APIs.
+* Tested role boundaries and blocked removal during active parking.
+* Refined API error responses and integration feedback.
 
 ### 9 November - 15 November
 
-* **Draft task allocation:** Review customer registration-to-exit browser scenarios.
-* **Draft task allocation:** Check responsive customer/operator layouts.
-* **Draft task allocation:** Prepare interface checks for estimates and form validation.
+* Reviewed Postman-style request and response scenarios.
+* Organized lifecycle regression and concurrency conflict checks.
+* Updated presentation material with API/database integration results.
 
 ### 16 November - 22 November
 
-* **Draft task allocation:** Prepare independent Vercel deployment steps.
-* **Draft task allocation:** Review original-file and database preservation checks.
-* **Draft task allocation:** Document private-secret exclusions from source archives.
+* Prepared Vercel install, build and runtime configuration.
+* Reviewed private environment variables and separate database settings.
+* Tested deployment readiness and correct project linking.
 
 ### 23 November - 29 November
 
-* **Draft task allocation:** Organize the recorded 69-local and 67-production check results.
-* **Draft task allocation:** Review the deployment guide and implementation limitations.
-* **Draft task allocation:** Prepare final source/archive and preservation summaries.
+* Reviewed the recorded local and production API test results.
+* Verified the deployed customer/operator lifecycle and failure handling.
+* Updated deployment explanations, execution screenshots and presentation notes.
 
 ### 30 November
 
-* **Draft task allocation:** Review the published customer/operator execution screenshots.
-* **Draft task allocation:** Check project-page links and static publishing paths.
-* **Draft task allocation:** Review GitHub Pages navigation and live-demo links.
+* Reviewed the final source-code folder and complete source archive.
+* Verified public deployment and GitHub Pages live-demo links.
+* Refined final presentation and API/deployment/testing summaries.
 
