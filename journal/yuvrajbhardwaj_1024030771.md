@@ -46,3 +46,81 @@
 * Performed final verification of the backend, diagrams, prototype, PPT, and project documentation.
 * Updated the final PPT with prototype deployment details and ensured consistency between the implementation and documentation.
 
+
+## Reconstructed weekly extension: September - November 2026
+
+> **Draft for team review:** New dates and individual task allocations below are a retrospectively reconstructed, balanced schedule. They are not verified historical contribution records. Confirm them against actual work before treating them as a factual journal. Existing entries through 8 September are retained unchanged.
+> New weekly start dates are seven days apart from 14 September to 30 November. The final entry stops at the requested cutoff. The PNG-viewer/final-report work completed on 1 December is not backdated here.
+
+### 14 September - 20 September
+
+* **Draft task allocation:** Review existing account, vehicle and facility API contracts.
+* **Draft task allocation:** Trace booking states against the prototype backend.
+* **Draft task allocation:** List owner checks needed for customer and operator routes.
+
+### 21 September - 27 September
+
+* **Draft task allocation:** Review ER relationships against stored entities.
+* **Draft task allocation:** Identify conceptual classes that need implementation mapping.
+* **Draft task allocation:** Prepare a shared terminology list for documentation.
+
+### 28 September - 4 October
+
+* **Draft task allocation:** Review transactional capacity reservation behavior.
+* **Draft task allocation:** Trace pending confirmation and cancellation transitions.
+* **Draft task allocation:** Identify state-conflict and duplicate-request cases.
+
+### 5 October - 11 October
+
+* **Draft task allocation:** Review use-case roles and administrative boundaries.
+* **Draft task allocation:** Compare class and ER naming across the design set.
+* **Draft task allocation:** Prepare notes for location-management explanations.
+
+### 12 October - 18 October
+
+* **Draft task allocation:** Review entry claims and duplicate-session protection.
+* **Draft task allocation:** Trace matching-slot selection and EV fallback.
+* **Draft task allocation:** Review booked-rate snapshots through session creation.
+
+### 19 October - 25 October
+
+* **Draft task allocation:** Review server-side bill duration and rounding logic.
+* **Draft task allocation:** Trace demo wallet debits and settlement flags.
+* **Draft task allocation:** Review exit-window expiry and release conditions.
+
+### 26 October - 1 November
+
+* **Draft task allocation:** Review completed-history and account interfaces.
+* **Draft task allocation:** Check operator pause, archive and restore interactions.
+* **Draft task allocation:** Plan keyboard focus and modal-close behavior.
+
+### 2 November - 8 November
+
+* **Draft task allocation:** Connect city/search filters to data-loading behavior.
+* **Draft task allocation:** Review price sorting and external map links.
+* **Draft task allocation:** Check empty-result and retry-screen wording.
+
+### 9 November - 15 November
+
+* **Draft task allocation:** Review customer registration-to-exit browser scenarios.
+* **Draft task allocation:** Check responsive customer/operator layouts.
+* **Draft task allocation:** Prepare interface checks for estimates and form validation.
+
+### 16 November - 22 November
+
+* **Draft task allocation:** Prepare independent Vercel deployment steps.
+* **Draft task allocation:** Review original-file and database preservation checks.
+* **Draft task allocation:** Document private-secret exclusions from source archives.
+
+### 23 November - 29 November
+
+* **Draft task allocation:** Organize the recorded 69-local and 67-production check results.
+* **Draft task allocation:** Review the deployment guide and implementation limitations.
+* **Draft task allocation:** Prepare final source/archive and preservation summaries.
+
+### 30 November
+
+* **Draft task allocation:** Review the published customer/operator execution screenshots.
+* **Draft task allocation:** Check project-page links and static publishing paths.
+* **Draft task allocation:** Review GitHub Pages navigation and live-demo links.
+

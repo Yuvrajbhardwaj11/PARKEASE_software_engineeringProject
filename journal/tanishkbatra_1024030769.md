@@ -42,3 +42,81 @@
 * Verified consistency between the proposed features, diagrams, frontend workflow, and overall ParkEase system objectives.
 * Helped finalize the diagrams and supporting content for the project presentation and working prototype.
 
+
+## Reconstructed weekly extension: September - November 2026
+
+> **Draft for team review:** New dates and individual task allocations below are a retrospectively reconstructed, balanced schedule. They are not verified historical contribution records. Confirm them against actual work before treating them as a factual journal. Existing entries through 8 September are retained unchanged.
+> New weekly start dates are seven days apart from 14 September to 30 November. The final entry stops at the requested cutoff. The PNG-viewer/final-report work completed on 1 December is not backdated here.
+
+### 14 September - 20 September
+
+* **Draft task allocation:** Map proposal goals to the implemented demonstration scope.
+* **Draft task allocation:** Inventory the seven original diagram files.
+* **Draft task allocation:** Separate hardware/payment concepts from delivered software features.
+
+### 21 September - 27 September
+
+* **Draft task allocation:** Organize city, area and EV discovery controls.
+* **Draft task allocation:** Review vehicle registration and selection flow.
+* **Draft task allocation:** Plan rate and capacity information for location cards.
+
+### 28 September - 4 October
+
+* **Draft task allocation:** Prepare lifecycle test scenarios for the demonstration.
+* **Draft task allocation:** Cross-check DFD reservation and payment flows.
+* **Draft task allocation:** Document which operations are simulated.
+
+### 5 October - 11 October
+
+* **Draft task allocation:** Outline the operator create/edit location form.
+* **Draft task allocation:** Review floor and EV-space inputs for usability.
+* **Draft task allocation:** Plan owned-location search and dashboard summaries.
+
+### 12 October - 18 October
+
+* **Draft task allocation:** Prepare sequence scenarios for arrival and parking.
+* **Draft task allocation:** Map slot-allocation behavior to design diagrams.
+* **Draft task allocation:** List failure cases for unavailable capacity and entry conflicts.
+
+### 19 October - 25 October
+
+* **Draft task allocation:** Review sequence/class diagram coverage with the team.
+* **Draft task allocation:** Check message order, multiplicities and conceptual abstractions.
+* **Draft task allocation:** Retain the original detailed UML work for later report mapping.
+
+### 26 October - 1 November
+
+* **Draft task allocation:** Review transaction boundaries across reserve, entry and exit.
+* **Draft task allocation:** Check API response status handling for state conflicts.
+* **Draft task allocation:** Review preservation of session and booking history.
+
+### 2 November - 8 November
+
+* **Draft task allocation:** Review supported-city and geolocation query logic.
+* **Draft task allocation:** Check public facility reads exclude driver identity.
+* **Draft task allocation:** Review data-isolation configuration for the new database.
+
+### 9 November - 15 November
+
+* **Draft task allocation:** Prepare role-injection and cross-user API checks.
+* **Draft task allocation:** Review capacity, rate-snapshot and concurrency test cases.
+* **Draft task allocation:** Check insufficient-credit and expired-exit scenarios.
+
+### 16 November - 22 November
+
+* **Draft task allocation:** Review static build output and asset packaging.
+* **Draft task allocation:** Check deployment URLs in customer/operator navigation.
+* **Draft task allocation:** Prepare screenshot scenarios using clearly labelled demo records.
+
+### 23 November - 29 November
+
+* **Draft task allocation:** Review the refined search-first customer interface.
+* **Draft task allocation:** Check operator editing, mobile forms and current screenshots.
+* **Draft task allocation:** Review browser retry recovery and keyboard controls.
+
+### 30 November
+
+* **Draft task allocation:** Review the final source-code directory and deployment configuration.
+* **Draft task allocation:** Check that backend and database identifiers remain consistent.
+* **Draft task allocation:** Review runtime behavior boundaries for the final write-up.
+
