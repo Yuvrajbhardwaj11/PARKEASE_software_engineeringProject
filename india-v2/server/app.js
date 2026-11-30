@@ -1,0 +1,25 @@
+require('dotenv').config({path:require('path').join(__dirname,'.env'),quiet:true});
+const express=require('express');
+const cors=require('cors');
+const mongoose=require('mongoose');
+const path=require('path');
+const connectDB=require('./db');
+const app=express();app.disable('x-powered-by');
+app.use(express.json({limit:'100kb'}));
+const origins=(process.env.CORS_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
+if(origins.length)app.use(cors({origin:origins}));
+app.get('/api/health/live',(req,res)=>res.json({status:'ok',service:'ParkEase India V2 API'}));
+app.get('/api/regions',(req,res)=>res.json(require('./india')));
+app.use('/api',require('./middleware/access').access);
+app.use('/api',async(req,res,next)=>{try{await connectDB();next();}catch{res.status(503).json({message:'Database unavailable. Please try again shortly'});}});
+app.get('/api/health/ready',async(req,res)=>{try{await mongoose.connection.db.admin().ping();res.json({status:'ready',database:'connected'});}catch{res.status(503).json({status:'unavailable'});}});
+for(const group of ['auth','vehicles','facilities','reservations','payments','sessions','admin','account'])app.use('/api/'+group,require('./routes/'+group));
+app.use('/api',(req,res)=>res.status(404).json({message:'API route not found'}));
+app.use(express.static(path.join(__dirname,'../client/dist')));
+app.get('/{*splat}',(req,res)=>res.sendFile(path.join(__dirname,'../client/dist/index.html')));
+app.use((err,req,res,next)=>{
+ if(err.code===11000)return res.status(409).json({message:'This record already exists'});
+ if(err.name==='CastError' || err.name==='ValidationError')return res.status(400).json({message:'Please check the supplied details'});
+ const status=err.status||500;res.status(status).json({message:err.type==='entity.parse.failed'?'Invalid JSON request':status<500?err.message:'The request could not be completed. Please try again'});
+});
+module.exports=app;

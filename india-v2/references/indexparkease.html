@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PARKEASE - Intelligent Parking Management System | Software Engineering Project">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>PARKEASE - Intelligent Parking Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #10b981;
+            --light-bg: #f9fafb;
+            --dark-bg: #111827;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--light-bg);
+            border: 2px solid var(--secondary-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .section {
+            padding: 4rem 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .team-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .role {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .details {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .capability-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .capability-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .capability-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .architecture-layer {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .architecture-layer h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .architecture-layer ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .architecture-layer li {
+            margin: 0.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .code-block {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .toc {
+            background-color: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            padding: 0.3rem 0;
+        }
+
+        .toc a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">🅿️ PARKEASE</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#deliverables">Deliverables</a></li>
+                <li><a href="https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject" target="_blank">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>PARKEASE</h1>
+            <p class="subtitle">Intelligent Parking Management System</p>
+            <p class="hero-description">
+                A comprehensive software solution for efficient campus parking management, combining automated parking spot detection, 
+                dynamic occupancy tracking, and real-time availability notifications to optimize campus parking operations.
+            </p>
+            <div class="badge-container">
+                <span class="badge">🎯 Smart Allocation</span>
+                <span class="badge">📍 Real-Time Tracking</span>
+                <span class="badge">🔔 Instant Notifications</span>
+                <span class="badge">📊 Analytics Dashboard</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="section container">
+        <div class="toc">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#overview">Executive Overview</a></li>
+                <li><a href="#team">Academic & Team Profile</a></li>
+                <li><a href="#features">Key Platform Capabilities</a></li>
+                <li><a href="#architecture">System Architecture</a></li>
+                <li><a href="#tech-stack">Technology Stack</a></li>
+                <li><a href="#deliverables">Project Deliverables</a></li>
+                <li><a href="#setup">Getting Started</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Executive Overview -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2>📋 Executive Overview</h2>
+            <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 1.5rem;">
+                Campus parking is often a significant challenge with limited spaces, inefficient allocation, and poor visibility into availability. 
+                Students and staff waste valuable time searching for parking spots, while administrators lack real-time data to optimize lot utilization.
+            </p>
+            
+            <h3>The Problem</h3>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+                • <strong>Limited Visibility:</strong> No real-time information about parking availability<br>
+                • <strong>Inefficient Allocation:</strong> Manual or first-come, first-served systems lead to waste<br>
+                • <strong>Poor Communication:</strong> Lack of notifications about lot status and restrictions<br>
+                • <strong>Data Gaps:</strong> No analytics on parking patterns and peak usage times<br>
+                • <strong>Accessibility Issues:</strong> Difficulty locating reserved or accessible parking spaces
+            </p>
+
+            <h3>Our Solution</h3>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                PARKEASE provides an end-to-end parking management platform that combines IoT sensors, mobile applications, and intelligent algorithms 
+                to automate parking allocation, provide real-time occupancy information, and deliver actionable analytics to campus administrators.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Reduced Search Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Better Utilization</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Real-Time Tracking</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Parking Spaces</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Profile -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2>👥 Academic & Team Profile</h2>
+            
+            <div style="background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <p><strong>Course:</strong> UCS503P — Software Engineering Project</p>
+                <p><strong>Institution:</strong> Thapar Institute of Engineering & Technology, Patiala</p>
+                <p><strong>Academic Year:</strong> 2026–27</p>
+                <p><strong>Supervisor:</strong> Department of Computer Science & Engineering</p>
+            </div>
+
+            <h3>Team Members</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <h4>Yuvraj Bhardwaj</h4>
+                    <div class="role">Project Lead & Full-Stack Developer</div>
+                    <div class="details">
+                        <strong>Roll Number:</strong> TBD<br>
+                        <strong>Responsibilities:</strong> Project coordination, system architecture, backend development, database design
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <h4>Team Member 2</h4>
+                    <div class="role">Frontend Developer & UI/UX Designer</div>
+                    <div class="details">
+                        <strong>Roll Number:</strong> TBD<br>
+                        <strong>Responsibilities:</strong> Mobile app development, user interface design, frontend integration
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <h4>Team Member 3</h4>
+                    <div class="role">Backend Developer & Database Architect</div>
+                    <div class="details">
+                        <strong>Roll Number:</strong> TBD<br>
+                        <strong>Responsibilities:</strong> API development, database optimization, server infrastructure
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2>⭐ Key Platform Capabilities</h2>
+            
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <h4>🎯 Smart Space Detection</h4>
+                    <p>
+                        IoT sensors and computer vision algorithms automatically detect parking space occupancy in real-time, 
+                        eliminating manual updates and ensuring accurate availability data.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>📱 Mobile Application</h4>
+                    <p>
+                        User-friendly mobile app displaying real-time parking availability, lot maps with space locations, 
+                        reservation capabilities, and navigation to available spots.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>🔍 Intelligent Recommendations</h4>
+                    <p>
+                        Algorithm-based recommendations suggest optimal parking spots based on user location, destination, 
+                        and current availability patterns.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>📊 Administrative Dashboard</h4>
+                    <p>
+                        Comprehensive dashboard for administrators showing lot utilization, occupancy trends, peak hours, 
+                        and revenue analytics.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>🔔 Real-Time Notifications</h4>
+                    <p>
+                        Instant push notifications alert users about parking spot availability, reservation confirmations, 
+                        and time-sensitive alerts.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>♿ Accessibility Features</h4>
+                    <p>
+                        Dedicated tracking and allocation of accessible parking spaces, priority reservations for users 
+                        with mobility requirements.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>💳 Payment Integration</h4>
+                    <p>
+                        Secure payment processing for parking fees with multiple payment methods and automated billing 
+                        for permit holders.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h4>📈 Analytics & Reporting</h4>
+                    <p>
+                        Detailed reports on parking patterns, revenue generation, peak utilization times, and forecasting 
+                        models for capacity planning.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section id="architecture" class="section">
+        <div class="container">
+            <h2>🏗️ System Architecture & Layered Decomposition</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                PARKEASE employs a modern, scalable three-tier architecture separating presentation, business logic, and data layers:
+            </p>
+
+            <div class="architecture-layer">
+                <h4>🎨 Frontend Layer (Mobile & Web)</h4>
+                <ul>
+                    <li><strong>Mobile Application:</strong> React Native / Flutter for iOS and Android</li>
+                    <li><strong>Web Dashboard:</strong> React with Vite for real-time updates</li>
+                    <li><strong>Admin Portal:</strong> Interactive dashboard for parking lot management</li>
+                    <li><strong>Features:</strong> Live maps, space selection, payment, notifications</li>
+                </ul>
+            </div>
+
+            <div class="architecture-layer">
+                <h4>⚙️ Backend API Layer (Business Logic)</h4>
+                <ul>
+                    <li><strong>API Server:</strong> Node.js with Express for RESTful API endpoints</li>
+                    <li><strong>Occupancy Engine:</strong> Real-time space availability calculation</li>
+                    <li><strong>Recommendation Engine:</strong> ML-based smart space suggestions</li>
+                    <li><strong>Payment Service:</strong> Integration with payment gateways</li>
+                    <li><strong>Notification Service:</strong> Push notifications and alerts</li>
+                    <li><strong>Authentication:</strong> JWT-based role-based access control (RBAC)</li>
+                </ul>
+            </div>
+
+            <div class="architecture-layer">
+                <h4>💾 Data Layer (Database & Storage)</h4>
+                <ul>
+                    <li><strong>Primary Database:</strong> MongoDB for flexible document storage</li>
+                    <li><strong>Cache Layer:</strong> Redis for real-time occupancy data</li>
+                    <li><strong>Time-Series Data:</strong> Historical occupancy trends and analytics</li>
+                    <li><strong>File Storage:</strong> Cloud storage for images and documents</li>
+                </ul>
+            </div>
+
+            <div class="architecture-layer">
+                <h4>🔌 IoT & External Integrations</h4>
+                <ul>
+                    <li><strong>Sensor Network:</strong> Ultrasonic/Magnetic sensors for space detection</li>
+                    <li><strong>Payment Gateways:</strong> Stripe, Razorpay integration</li>
+                    <li><strong>Mapping Services:</strong> Google Maps API for navigation</li>
+                    <li><strong>Cloud Platform:</strong> AWS/Azure for hosting and scalability</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section id="tech-stack" class="section">
+        <div class="container">
+            <h2>🛠️ Technology Stack</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Frontend</h4>
+                    <p><strong>Mobile:</strong> React Native / Flutter</p>
+                    <p><strong>Web:</strong> React, TypeScript, Vite</p>
+                    <p><strong>State Management:</strong> Redux / Context API</p>
+                    <p><strong>Maps:</strong> Google Maps API</p>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Backend</h4>
+                    <p><strong>Runtime:</strong> Node.js</p>
+                    <p><strong>Framework:</strong> Express.js</p>
+                    <p><strong>Language:</strong> JavaScript / TypeScript</p>
+                    <p><strong>Testing:</strong> Jest, Mocha</p>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Database</h4>
+                    <p><strong>Primary:</strong> MongoDB</p>
+                    <p><strong>ODM:</strong> Mongoose</p>
+                    <p><strong>Cache:</strong> Redis</p>
+                    <p><strong>Search:</strong> Elasticsearch</p>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">DevOps & Infrastructure</h4>
+                    <p><strong>Containerization:</strong> Docker</p>
+                    <p><strong>Orchestration:</strong> Kubernetes</p>
+                    <p><strong>Cloud Platform:</strong> AWS / Azure</p>
+                    <p><strong>CI/CD:</strong> GitHub Actions</p>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Security & APIs</h4>
+                    <p><strong>Authentication:</strong> JWT, OAuth 2.0</p>
+                    <p><strong>API Format:</strong> RESTful + GraphQL</p>
+                    <p><strong>Encryption:</strong> bcrypt, TLS/SSL</p>
+                    <p><strong>Monitoring:</strong> ELK Stack</p>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">Development Tools</h4>
+                    <p><strong>Version Control:</strong> Git / GitHub</p>
+                    <p><strong>Package Manager:</strong> npm / yarn</p>
+                    <p><strong>Code Quality:</strong> ESLint, Prettier</p>
+                    <p><strong>Documentation:</strong> Swagger / OpenAPI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup & Deployment -->
+    <section class="section">
+        <div class="container">
+            <h2>🚀 Getting Started</h2>
+            
+            <h3>Prerequisites</h3>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">
+                Ensure you have the following installed on your system:
+            </p>
+            <ul style="color: var(--text-light); margin-bottom: 2rem;">
+                <li>Node.js (v16 or higher)</li>
+                <li>npm or yarn package manager</li>
+                <li>MongoDB (local or cloud Atlas)</li>
+                <li>Git version control</li>
+            </ul>
+
+            <h3>Installation</h3>
+            
+            <h4>Clone Repository</h4>
+            <div class="code-block">
+$ git clone https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject.git
+$ cd PARKEASE_software_engineeringProject
+            </div>
+
+            <h4>Backend Setup</h4>
+            <div class="code-block">
+$ cd server
+$ npm install
+$ cp .env.example .env
+# Edit .env with your configuration
+$ npm run dev
+            </div>
+
+            <h4>Frontend Setup</h4>
+            <div class="code-block">
+$ cd client
+$ npm install
+$ npm run dev
+            </div>
+
+            <h4>Mobile App Setup</h4>
+            <div class="code-block">
+$ cd mobile
+$ npm install
+# For iOS
+$ npm run ios
+# For Android
+$ npm run android
+            </div>
+        </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section id="deliverables" class="section">
+        <div class="container">
+            <h2>📦 Project Deliverables</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                Comprehensive software engineering and architectural documentation artifacts:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Deliverable</th>
+                        <th>Description</th>
+                        <th>Access Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Project Proposal Report</strong></td>
+                        <td>Formal project proposal detailing problem statement, scope, and technical roadmap</td>
+                        <td><a href="./Proposal" class="download-btn">View Proposal</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Software Requirements Specification (SRS)</strong></td>
+                        <td>Detailed functional and non-functional requirements documentation</td>
+                        <td><a href="./Docs" class="download-btn">View SRS</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>System Architecture Document</strong></td>
+                        <td>High-level architecture overview with component interactions</td>
+                        <td><a href="./Docs" class="download-btn">View Architecture</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Entity-Relationship Diagram (ERD)</strong></td>
+                        <td>Database schema and relationships visualization</td>
+                        <td><a href="./Docs" class="download-btn">View ERD</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Flow Diagram (DFD)</strong></td>
+                        <td>System data flows and process decomposition</td>
+                        <td><a href="./Docs" class="download-btn">View DFD</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>UML Use Case Diagram</strong></td>
+                        <td>Actor interactions and system boundaries</td>
+                        <td><a href="./Docs" class="download-btn">View Use Cases</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>UML Activity Diagram</strong></td>
+                        <td>Workflow modeling for core business processes</td>
+                        <td><a href="./Docs" class="download-btn">View Activities</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Class Diagram & Object Model</strong></td>
+                        <td>Object-oriented design and class relationships</td>
+                        <td><a href="./Docs" class="download-btn">View Classes</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prototype Evaluation Report</strong></td>
+                        <td>MVP testing results and technical evaluation findings</td>
+                        <td><a href="./Docs" class="download-btn">View Report</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Project Gantt Chart & Timeline</strong></td>
+                        <td>Schedule, milestones, and resource allocation</td>
+                        <td><a href="./Docs" class="download-btn">View Timeline</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Presentation Slides</strong></td>
+                        <td>Comprehensive presentation deck for evaluation</td>
+                        <td><a href="./Docs" class="download-btn">View Slides</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>API Documentation</strong></td>
+                        <td>OpenAPI/Swagger documentation for all endpoints</td>
+                        <td><a href="./Docs" class="download-btn">View API Docs</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Engineering Journals -->
+    <section class="section">
+        <div class="container">
+            <h2>📔 Engineering Journals</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                Individual development journals documenting design decisions, challenges, and learnings:
+            </p>
+            
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <h4>Yuvraj Bhardwaj</h4>
+                    <p>Project lead and full-stack developer journal tracking architectural decisions, backend development, and system integration progress.</p>
+                    <a href="./journal" class="download-btn" style="display: inline-block; margin-top: 1rem;">View Journal</a>
+                </div>
+
+                <div class="capability-card">
+                    <h4>Team Member 2</h4>
+                    <p>Frontend and UI/UX developer journal documenting mobile app development, design iterations, and user experience research.</p>
+                    <a href="./journal" class="download-btn" style="display: inline-block; margin-top: 1rem;">View Journal</a>
+                </div>
+
+                <div class="capability-card">
+                    <h4>Team Member 3</h4>
+                    <p>Backend developer journal covering API development, database optimization, security implementation, and performance tuning.</p>
+                    <a href="./journal" class="download-btn" style="display: inline-block; margin-top: 1rem;">View Journal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="section">
+        <div class="container">
+            <h2>📚 Project Resources</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">📁 Repository Files</h4>
+                    <ul style="list-style: none; color: var(--text-light);">
+                        <li style="margin: 0.5rem 0;"><a href="./Docs" style="color: var(--secondary-color); text-decoration: none;">→ Documentation Folder</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="./Proposal" style="color: var(--secondary-color); text-decoration: none;">→ Proposal Materials</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="./server" style="color: var(--secondary-color); text-decoration: none;">→ Backend Source Code</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="./client" style="color: var(--secondary-color); text-decoration: none;">→ Frontend Source Code</a></li>
+                    </ul>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">🔗 External Links</h4>
+                    <ul style="list-style: none; color: var(--text-light);">
+                        <li style="margin: 0.5rem 0;"><a href="https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject" target="_blank" style="color: var(--secondary-color); text-decoration: none;">→ GitHub Repository</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="https://nodejs.org/" target="_blank" style="color: var(--secondary-color); text-decoration: none;">→ Node.js Documentation</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="https://react.dev/" target="_blank" style="color: var(--secondary-color); text-decoration: none;">→ React Documentation</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="https://www.mongodb.com/" target="_blank" style="color: var(--secondary-color); text-decoration: none;">→ MongoDB Official</a></li>
+                    </ul>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">📖 Learning Resources</h4>
+                    <ul style="list-style: none; color: var(--text-light);">
+                        <li style="margin: 0.5rem 0;"><a href="#" style="color: var(--secondary-color); text-decoration: none;">→ Software Engineering Best Practices</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#" style="color: var(--secondary-color); text-decoration: none;">→ API Design Guidelines</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#" style="color: var(--secondary-color); text-decoration: none;">→ Database Design Patterns</a></li>
+                        <li style="margin: 0.5rem 0;"><a href="#" style="color: var(--secondary-color); text-decoration: none;">→ Cloud Deployment Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject" target="_blank">GitHub Repository</a>
+                <a href="https://thapar.edu" target="_blank">Thapar University</a>
+                <a href="#top">Back to Top</a>
+            </div>
+            <p style="margin-bottom: 0.5rem;">
+                <strong>PARKEASE</strong> — Intelligent Parking Management System<br>
+                Software Engineering Project | Academic Year 2026-27
+            </p>
+            <p style="font-size: 0.9rem; color: #aaa;">
+                © 2026 PARKEASE Team. All rights reserved.<br>
+                Built with modern web technologies for smarter campus parking solutions.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add active state to nav links
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.opacity = '1';
+                    link.style.fontWeight = '600';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

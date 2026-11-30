@@ -1,0 +1,1 @@
+module.exports={content:['./client/**/*.html','./client/**/*.js'],darkMode:'class',theme:{extend:{colors:{brand:{emerald:'#10b981',cyan:'#06b6d4',indigo:'#6366f1',dark:'#070b14',surface:'#0f172a',card:'rgba(15, 23, 42, 0.75)'}}}},plugins:[]};

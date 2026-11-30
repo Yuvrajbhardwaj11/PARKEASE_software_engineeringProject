@@ -1,0 +1,14 @@
+**/node_modules
+**/.env
+**/.env.*
+**/.git
+references
+.env
+.env.*
+
+docs
+Run-Local.cmd
+Deploy-Vercel.cmd
+scripts/run-local.cjs
+scripts/test-api.mjs
+scripts/check-deployment.cjs
