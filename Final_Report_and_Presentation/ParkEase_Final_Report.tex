@@ -1,0 +1,540 @@
+\documentclass[12pt,a4paper]{article}
+% Professional presentation update. Approved narrative, tables and diagrams
+% are preserved. A4, 12pt, one-inch margins and 1.15 body spacing remain.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace,enumitem,titlesec}
+\usepackage{graphicx,float,caption}
+\usepackage{xcolor,array,longtable,booktabs,tabularx}
+\usepackage{amsmath,listings,pdfpages}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{TIETMaroon}{HTML}{9F1D2B}
+\definecolor{ReportGray}{HTML}{64707A}
+\definecolor{ReportLine}{HTML}{CDD2D6}
+\definecolor{CodeWash}{HTML}{F7F8FA}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=4pt}
+\titleformat{\section}{\large\bfseries}{\textcolor{TIETMaroon}{\thesection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 2pt}{8pt plus 2pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{5pt}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=TIETMaroon,citecolor=black,
+ pdftitle={ParkEase - Final Project Report},
+ pdfauthor={Soham Kumar, Yuvraj Bhardwaj, Tanishk Batra},
+ pdfsubject={Implemented parking application, diagrams, execution, deployment and verification}}
+\captionsetup{font=small,labelfont={bf,color=TIETMaroon},skip=8pt,justification=raggedright,singlelinecheck=false}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{7pt}
+\setlength{\headheight}{25pt}
+\setlength{\headsep}{14pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{ReportGray}\textsc{ParkEase} \textbar{} Final Project Report}
+\fancyhead[R]{\small\color{ReportGray}UCS503P \textbar{} TIET}
+\fancyfoot[C]{\small\color{ReportGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ReportLine}\leaders\hrule height\headrulewidth\hfill}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{ReportLine},backgroundcolor=\color{CodeWash},framerule=.4pt,
+ aboveskip=9pt,belowskip=9pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\api}[1]{\texttt{\small #1}}
+\newcommand{\roundtwo}{\operatorname{round}_{2}}
+\graphicspath{{figures/}{screenshots/}}
+\setcounter{tocdepth}{2}
+\begin{document}
+\pagestyle{fancy}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.1cm}
+\includegraphics[width=5.1cm]{branding/thapar-logo.png}\\[0.35cm]
+{\normalsize\textbf{Thapar Institute of Engineering and Technology}}\\[0.18cm]
+{\small UCS503P}\\[0.55cm]
+{\color{TIETMaroon}\rule{0.82\linewidth}{0.8pt}}\\[0.75cm]
+{\fontsize{30}{35}\selectfont\bfseries ParkEase}\\[0.35cm]
+{\Large\textbf{City-Wide Intelligent \& Queue-less\\[0.12cm]Parking Ecosystem}}\\[0.7cm]
+{\large\color{TIETMaroon}\textbf{FINAL PROJECT REPORT}}\\[0.2cm]
+Project Report for UCS503P\\[0.65cm]
+\textbf{Submitted to}\\[0.12cm]
+Mr. Jeelani Asif\\[0.65cm]
+\textbf{Submitted by}\\[0.15cm]
+\begin{tabular}{@{}ll@{}}
+Soham Kumar & CSED\\[0.14cm]
+Yuvraj Bhardwaj & CSED\\[0.14cm]
+Tanishk Batra & CSED
+\end{tabular}\\[0.65cm]
+December 1, 2026
+\vfill
+{\color{ReportLine}\rule{0.82\linewidth}{0.5pt}}\\[0.2cm]
+\textbf{Implemented system, execution and deployment}\\[0.12cm]
+{\small Customer application, operator portal, MongoDB persistence,\\
+Vercel hosting and GitHub Pages diagram documentation.}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+ParkEase is an academic web application that brings parking discovery, capacity reservation, vehicle registration, simulated arrival, time-based INR billing and operator location management into one workflow. The completed implementation supports Delhi, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune and Ahmedabad. Customers compare operator-managed locations, register vehicles and reserve facility capacity; an exact parking bay is assigned when arrival is simulated. Operators manage their own locations, rates, floors and EV capacity through a dedicated dashboard.
+
+The final customer and operator interfaces use HTML, compiled Tailwind CSS and browser JavaScript. Express and Mongoose provide a Node.js API, with persisted records in a separate MongoDB Atlas database. Vercel hosts the application and API; GitHub Pages hosts the project website and a name-to-open library containing seven original design diagrams and the completed deployment diagram. The final application source is maintained in the repository's \code{source-code/} directory.
+
+This report records the implemented behavior rather than repeating the proposal's future claims. Wallet credits, card settlement, camera scans and barrier actions are simulated. Automatic reservation expiry, physical ANPR, real payments, verified operator onboarding, predictive ranking and production-scale operation are not implemented. Recorded validation includes 69 isolated local API checks, 67 production API checks and desktop/mobile customer and operator workflows. The diagram gallery was additionally verified on the live GitHub Pages website. These results establish the tested demonstration lifecycle, not real-world traffic reduction or a production service-level guarantee.
+
+The proposal is used only as a formatting reference. All seven original design diagrams are preserved and mapped to the implemented subset; the new deployment diagram documents the deployed system. Large original drawing plates are retained in the appendix for zoomable inspection.
+\clearpage
+\begin{spacing}{1.05}
+\small\tableofcontents
+\end{spacing}\normalsize
+\clearpage
+\begin{spacing}{1.05}
+\small\listoffigures
+\listoftables
+\end{spacing}\normalsize
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction and completed objectives}
+\subsection{Higher-order goal}
+The engineering goal is to make the parking journey easier to understand and manage: discover a location, reserve capacity, record arrival, identify a bay, track a session and complete an exit. A separate operator workspace supports the locations and capacity that make this customer workflow possible. The completed project demonstrates that journey with persistent, access-controlled application state.
+
+The term ``queue-less'' is part of the original project title. No physical queue measurements or traffic experiment were conducted, so the completed demonstration does not claim to eliminate real entrance or exit queues.
+\subsection{Problem statement}
+Independent parking facilities create fragmented information about location, price and available capacity. Drivers may need to compare several options, while operators need a controlled way to maintain locations and layouts. Reserving a particular bay far ahead of arrival can also create a mismatch with actual occupancy. ParkEase addresses these software coordination problems by reserving capacity first and assigning the bay at entry simulation.
+\subsection{Delivered objectives}
+\begin{enumerate}
+\item Provide a responsive customer website with Indian-city discovery, area search, EV filters, hourly price sorting and map links.
+\item Connect account and vehicle registration to persistent parking reservations and session history.
+\item Implement capacity reservation, matching-slot allocation, billing, simulated settlement and timed exit as server-checked state transitions.
+\item Provide operator-owned location creation, editing, pausing, archival and restoration, including floors and EV spaces.
+\item Deploy the application independently from the earlier working version, preserving its source and data.
+\item Publish project information, original diagrams, PNG previews and a current deployment diagram through the same GitHub repository and GitHub Pages site.
+\end{enumerate}
+\subsection{Time-to-value achieved}
+Work progressed from a working API lifecycle to a connected frontend, a separate India-focused customer/operator version, production deployment, interface refinement and documentation. This report describes the final deliverables; it does not assign invented completion dates or individual contribution percentages.
+
+\section{Requirements and scope}
+\subsection{Actors and permissions}
+A \textbf{visitor} can view facilities, supported cities and the project website. A \textbf{driver} manages their own vehicles, bookings, sessions and demo credits. An \textbf{operator} administers locations owned by that account. The data model and middleware also recognize an \code{admin} role with broader access, but public registration does not create a global administrator. Operator self-registration is available for the academic demonstration and does not verify legal ownership of a parking business.
+\subsection{Functional requirement traceability}
+\begin{longtable}{@{}L{.11\linewidth}L{.43\linewidth}L{.39\linewidth}@{}}
+\caption{Completed functional scope and its verification basis}\label{tab:requirements}\\
+\toprule ID & Final behavior & Evidence / boundary\\\midrule\endfirsthead
+\toprule ID & Final behavior & Evidence / boundary\\\midrule\endhead
+FR01 & Register/login with a role-controlled account. & API and browser registration/login checks; driver role injection rejected.\\
+FR02 & Store and select a customer's vehicles. & Ownership checks and registration workflow; no camera recognition.\\
+FR03 & Discover locations by city, name/area and EV facility flag. & Public facility reads and UI filtering.\\
+FR04 & Compare rates and optionally rank by browser-location distance. & Price-sort controls, map links and Haversine distance calculation; no ML recommendation.\\
+FR05 & Reserve available capacity transactionally. & Capacity and conflict tests; no automatic rush-hour policy.\\
+FR06 & Confirm a booking with a zero-value demo payment record. & Booking becomes active; no advance fee is collected.\\
+FR07 & Allocate a free bay on simulated entry. & Matching/nearest-space selection and duplicate-entry conflict checks.\\
+FR08 & Display floor occupancy, current session and estimated bill. & Browser session/floor workflow; data refreshes by polling.\\
+FR09 & Request exit and calculate a time-based INR bill. & Server-side duration and rate snapshot checks.\\
+FR10 & Add demo credits or simulate card settlement. & Wallet balance, insufficient-credit and settlement checks.\\
+FR11 & Authorize exit for 15 minutes and release the bay. & Expiry/revalidation and session completion tests.\\
+FR12 & Create/edit owned operator locations and layouts. & Operator authorization, capacity validation and browser CRUD workflow.\\
+FR13 & Archive/restore locations while retaining history. & Removal blocked during active use; archival/restoration tested.\\
+FR14 & Publish source, project website and eight diagram previews. & Repository merge verification and live Pages gallery checks.\\\bottomrule
+\end{longtable}
+\subsection{Non-functional considerations}
+The implementation uses authenticated ownership boundaries, transactional state changes, server-side validation, generic API error messages and a separate database. The browser interface provides responsive layouts, keyboard focus styles, modal controls, retry feedback and reduced-motion behavior. These are implemented measures, not a claim of a complete accessibility, penetration, load or resilience audit.
+\subsection{Explicit scope limits}
+No real funds, card details or FASTag accounts are processed. There is no connected camera, barrier, charger or occupancy sensor. Public EV filtering identifies locations configured with EV spaces; it does not report charger power or guarantee an empty charger. The demonstration has no automatic booking expiry, verified business onboarding, walk-in workflow, predictive occupancy, ML ranking, dynamic pricing or proven city-scale capacity.
+
+\section{Final architecture and technology}
+\subsection{Three related deliverables}
+\begin{enumerate}
+\item \textbf{Application on Vercel:} customer page, operator page, project information and the Node.js API share the application origin.
+\item \textbf{Database on Atlas:} the separate \code{parkease\_india\_v2} database persists users, facilities, vehicles and parking state.
+\item \textbf{Project website on GitHub Pages:} a static site on the \code{gh-pages} branch explains the work and provides tap-to-open PNG diagrams. Its live-demo links open the Vercel application; it does not run the backend.
+\end{enumerate}
+\begin{table}[H]\centering\small
+\caption{Technology actually used by the final application}\label{tab:stack}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}X@{}}\toprule
+Layer & Final implementation\\\midrule
+Customer/operator UI & Supplied HTML design adapted with browser JavaScript and compiled Tailwind CSS 3.4.19.\\
+API runtime & Node.js 22, Express 5 and JSON HTTP routes.\\
+Persistence & Mongoose 9 with MongoDB Atlas and transactions.\\
+Account access & bcryptjs password hashing and signed JWTs.\\
+Build & Root build dependencies plus separate server runtime dependencies; static output in \code{client/dist}.\\
+Application hosting & Separate Vercel project \code{parkease-india-v2}; Node API function plus static assets.\\
+Project hosting & GitHub Pages, branch \code{gh-pages}, root publishing directory.\\
+Diagrams/report & Original PDF design artifacts; editable draw.io deployment diagram; rendered PNGs and this LaTeX/PDF report.\\\bottomrule
+\end{tabularx}\end{table}
+The earlier repository includes a React-based client, but the final \code{source-code/} frontend directly uses HTML and JavaScript. It should not be described as a newly implemented React interface.
+\subsection{Runtime request path}
+The browser loads static assets from Vercel. Application operations use same-origin \code{/api/*} requests. The Vercel function exports the Express application, which validates access, establishes/reuses a MongoDB connection and dispatches to the relevant router. Private health readiness requires the diagnostic header; public liveness does not prove database readiness.
+\subsection{Connection and deployment behavior}
+The database helper reuses a successful connection or an in-flight connection promise, uses a pool limit of five and a ten-second server-selection timeout. This reduces repeated connection setup within a warm function instance, but it does not eliminate cold starts or pool multiplication across instances. The Vercel function configuration allows a maximum duration of 60 seconds; this is a platform setting, not a measured response-time result.
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{deployment.pdf}
+\caption{As-built production deployment. The complete vector plate also appears in Appendix~\ref{app:deployment}.}\label{fig:deployment}
+\end{figure}
+\subsection{Repository organization and preservation}
+The application directory was renamed from \code{india-v2/} to \code{source-code/}. Existing root \code{Docs/}, \code{Proposal/}, \code{Prototype/}, \code{journal/}, \code{client/} and \code{server/} were preserved. The latest deletion of the root project \code{index.html} was also retained. The static Pages site instead has its own \code{index.html} on \code{gh-pages}.
+\begin{lstlisting}
+main
+  source-code/
+    api/index.js
+    client/        # HTML, styles, JavaScript and assets
+    server/        # app, routes, models and database helper
+    scripts/       # build, API checks and deployment guard
+    references/    # supplied original HTML copies
+    vercel.json
+  deployment/      # deployment guide, draw.io, PDF and PNG
+  Docs/Diagrams/   # seven preserved design PDFs
+  Proposal/, Prototype/, journal/  # existing materials
+  ParkEase_Final_Source.zip
+
+gh-pages
+  index.html, README.md, .nojekyll
+  assets/diagrams/  # PNG previews, full PNGs, PDFs, manifest
+\end{lstlisting}
+
+\section{Data model and persistence}
+\subsection{Implemented collections}
+\begin{longtable}{@{}L{.18\linewidth}L{.45\linewidth}L{.30\linewidth}@{}}
+\caption{Implemented data dictionary}\label{tab:data}\\\toprule
+Collection & Important fields & Purpose / relationships\\\midrule\endfirsthead
+\toprule Collection & Important fields & Purpose / relationships\\\midrule\endhead
+users & name, unique email, passwordHash, role, walletBalance, createdAt & Account identity, role and demo-credit balance.\\
+vehicles & owner, plateNumber, type, make, model, isEV & References the owning user; plate is normalized to uppercase.\\
+facilities & owner, name, address, city/state, coordinates, ratePerHour, totalSlots, availableSlots, evSlots, floorCount, isActive, deletedAt & Owned location, price, reservable capacity and archival state; India/INR values are enforced.\\
+slots & facility, floor, slotNumber, isEV, distanceFromEntrance, isOccupied & Physical bay representation used for entry allocation and floor display.\\
+reservations & user, vehicle, facility, status, ratePerHourAtBooking, estimatedHours, entryClaimed & Connects the selected vehicle/location and locks the booked rate.\\
+sessions & reservation, facility, slot, slotId, entry/exit times, status, ratePerHourAtEntry, billAmount, paidAmount, exitPaymentConfirmed, exitAuthorizedUntil & Records occupancy, billing and authorization.\\
+payments & reservation, optional session, phase, amount, method, status & Shared collection for booking confirmation and exit demo settlement.\\\bottomrule
+\end{longtable}
+\subsection{Mapping from the original design}
+The original ER/class drawings describe a larger domain including separate wallet, camera, gateway, floor and payment-subtype objects. In the completed implementation, demo credit balance is stored on the user; floors are represented by slot attributes; booking and exit payments share one collection distinguished by \code{phase}. No camera or gateway entity establishes a physical integration. The report preserves the design diagrams without presenting all of their conceptual entities as implemented collections.
+\subsection{Capacity versus occupancy}
+\code{availableSlots} measures reservable facility capacity. It is decremented when a reservation is created, not when the vehicle arrives. A slot's \code{isOccupied} flag changes only at entry simulation. Consequently, an unoccupied bay on the floor plan can coexist with capacity already held by a reservation. These are related but different quantities.
+\subsection{History, archival and rate snapshots}
+Removal archives a location using \code{deletedAt} and hides it from discovery; it does not delete booking history. Current reservations or parking sessions block removal and capacity restructuring. Rate edits apply to future bookings because each existing reservation stores its booked rate and each session copies that rate at entry.
+
+\section{Feature implementation}
+\subsection{Customer discovery and navigation}
+The customer selects one of eight cities, searches a name/area, filters EV-equipped locations and compares INR hourly rates. Optional browser geolocation enables distance ranking using a Haversine calculation. ``View map'' opens coordinates in Google Maps; no routing engine or navigation API is implemented. Search sorting includes availability-oriented ordering, price and name. An empty or failed query displays a clear state and retry option rather than fabricated listings.
+\subsection{Accounts, vehicles and booking history}
+Public driver registration ignores a supplied elevated role. Passwords are hashed with bcrypt cost 10; login returns a JWT with a seven-day expiry. The browser stores its account/JWT in sessionStorage and sends a Bearer header for protected requests. Vehicles, booking history and sessions are scoped to the authenticated owner. The overview currently limits returned vehicles and reservations to 100 each; this is a demonstration limit, not a completed pagination feature.
+\subsection{Operator workspace}
+Operators add a supported city, real address, coordinates, rate, total/EV spaces and floor count. Bounds include one to 500 spaces, at most 20 floors and EV capacity no greater than total spaces. Coordinates are checked against broad Indian bounds, not geocoded or verified against legal facility ownership. Initial city coordinates are approximate and must be replaced with the actual pin.
+
+Operators can search their own locations, edit rates/details, change visibility, archive and restore. Capacity changes are allowed only when current bookings/sessions have finished. The dashboard's completed billing total is a simulated sum, not collected revenue. A global admin role can have broader access through middleware, but no public admin enrollment is provided.
+\subsection{Interface refinement}
+The supplied dark landing page was refined into a search-first interface with clear navigation, reservation estimates, availability cards, mobile layouts and visible simulation boundaries. The lighter supplied page became project information. Modal focus handling, Escape dismissal, form labels, reduced-motion behavior and responsive overflow checks improve usability; they do not constitute a full accessibility certification.
+\subsection{Project website and diagram viewer}
+The supplied static project-site ZIP was published on \code{gh-pages} in the same repository. Its documentation section now contains eight PNG cards. Tapping a diagram name opens a native dialog with zoom, fit-width, actual-size, diagram selection and full-PNG/PDF links. Tall sequence and swimlane drawings can be scrolled. Normal PNG links remain usable without JavaScript. The seven original PDFs were read from \code{main:Docs/Diagrams}; their copies retain matching checksums.
+
+\section{Parking workflow and algorithms}
+\subsection{End-to-end execution}
+\begin{enumerate}
+\item An operator creates a visible location and its floor/EV layout.
+\item A customer registers, adds a vehicle and selects a location.
+\item The reservation transaction checks capacity, decrements it and creates a pending record with a rate snapshot.
+\item The frontend immediately posts a zero-value booking confirmation; the reservation becomes active. No advance charge is taken.
+\item Simulated arrival checks the owner, facility, reservation state and whether entry has already been claimed.
+\item A transaction marks entry claimed, allocates a free matching bay and creates a session. Capacity is not decremented a second time.
+\item The interface displays the assigned bay, elapsed time and estimated bill.
+\item Exit request records the server time and calculates the bill.
+\item Simulated settlement records the amount. Wallet settlement debits sufficient demo credits transactionally; simulated card settlement contacts no provider.
+\item The server grants a 15-minute authorization. Simulated release completes the session/reservation, clears occupancy and restores capacity.
+\end{enumerate}
+\subsection{Reservation and entry state transitions}
+Reservations progress through \code{pending}, \code{active} and \code{completed}; a pending unpaid record can instead become \code{cancelled}. Sessions progress through \code{active}, \code{exit\_requested} and \code{completed}. The \code{entryClaimed} flag and transactional checks prevent a second session for the same booking.
+
+The API supports cancelling a pending booking and restoring capacity. Because the normal frontend immediately performs zero-value confirmation, confirmed bookings are not generally cancellable through that action. There is no automatic expiry process to reclaim abandoned pending/active reservations. This is a known limitation rather than an implemented proposal feature.
+\subsection{Slot allocation}
+The API searches unoccupied slots within the selected facility, ordered by the stored \code{distanceFromEntrance} value. EV preference first searches EV slots; if none is free, it falls back to a standard free slot. The distance value is generated from layout order, not measured by a sensor. EV preference does not promise a charger or a particular reserved bay.
+\begin{lstlisting}
+transaction:
+  load the customer's active reservation
+  reject if entry already claimed or a session exists
+  mark entryClaimed = true
+  select first free slot ordered by distanceFromEntrance
+    prefer an EV slot when requested; otherwise fall back
+  atomically mark selected slot occupied
+  create session with booked hourly rate and slot reference
+commit
+\end{lstlisting}
+\subsection{Billing formula and cutoff}
+Let $r$ be the hourly rate captured for the booking, $t_e$ the entry time and $t_q$ the exit-request time. Billable minutes and the initial demo bill are:
+\begin{align}
+ m &= \max\left(1,\left\lceil\frac{t_q-t_e}{60\text{ seconds}}\right\rceil\right),\\
+ B &= \roundtwo\left(\frac{m}{60}r\right).
+\end{align}
+The minimum charge is one minute, rounded up to whole minutes. The booking estimate is $r$ multiplied by estimated hours; it is not prepaid. At INR~80 per hour, a two-hour estimate is INR~160. An illustrative 90-second stay gives two billable minutes and INR~2.67. These numbers explain the formula, not a commercial transaction.
+
+The billing cutoff is exit request, followed by the authorization window. If authorization expires and payment is revalidated, the server recalculates from entry to the new server time and subtracts the amount already paid. It does not charge extra money through an external provider.
+\subsection{Settlement and timed exit}
+Settlement sets \code{exitPaymentConfirmed}, the paid amount and \code{exitAuthorizedUntil}. Another confirmation within the valid window is rejected. On revalidation, additional due is:
+\[D=\max(0,\roundtwo(B_{\mathrm{new}}-P)),\]
+where $P$ is the paid demo total. Wallet debit requires a balance of at least $D$. Release requires confirmed payment and an unexpired authorization. Duplicate release is rejected by the session-state check.
+\subsection{Transactions and concurrency}
+Capacity reservation, entry, settlement and release use MongoDB sessions with \code{withTransaction}, requiring Atlas or a replica set. Conditional updates and state checks make the server authoritative. A recorded concurrency case produced one successful entry and one conflict for competing attempts on the same booking. This is not a general high-load benchmark.
+
+\section{API interface and safeguards}
+\subsection{Route catalogue}
+All paths in Table~\ref{tab:api} are relative to \code{/api}. JWT access uses an Authorization Bearer header, not a URL parameter. Readiness uses the private \code{x-demo-key} header.
+\begin{longtable}{@{}L{.13\linewidth}L{.43\linewidth}L{.37\linewidth}@{}}
+\caption{Implemented API route groups}\label{tab:api}\\\toprule
+Method & Path & Access and behavior\\\midrule\endfirsthead
+\toprule Method & Path & Access and behavior\\\midrule\endhead
+GET & \api{/health/live} & Public liveness; no database proof.\\
+GET & \api{/health/ready} & Private diagnostic key; database ping.\\
+GET & \api{/regions} & Public supported cities.\\
+POST & \api{/auth/register} & Driver registration.\\
+POST & \api{/auth/operator-register} & Demo operator registration.\\
+POST & \api{/auth/login} & Password verification and JWT.\\
+GET & \api{/facilities} & Public active location/filter query.\\
+GET & \api{/facilities/:id} & Public active location details.\\
+GET & \api{/facilities/:id/slots} & Public occupancy; no driver identity.\\
+POST & \api{/vehicles} & Register an owned vehicle.\\
+GET & \api{/account/overview} & Own vehicles, bookings, sessions and balance.\\
+POST & \api{/account/wallet/topup} & Add 20, 50, 100 or 500 demo credits.\\
+POST & \api{/reservations} & Reserve capacity.\\
+POST & \api{/reservations/:id/cancel} & Cancel an owned pending unpaid booking.\\
+POST & \api{/payments} & Zero-value booking confirmation.\\
+POST & \api{/sessions/entry} & Claim entry and allocate a bay.\\
+GET & \api{/sessions/:id/slot} & Owned bay/session state.\\
+POST & \api{/sessions/:id/exit-request} & Calculate bill.\\
+GET & \api{/sessions/:id/bill} & Read the owned bill.\\
+POST & \api{/sessions/:id/confirm-payment} & Confirm/revalidate demo settlement.\\
+POST & \api{/sessions/:id/release} & Complete authorized exit.\\
+GET & \api{/admin/facilities} & List owned locations.\\
+POST & \api{/admin/facilities} & Create an owned location.\\
+PATCH & \api{/admin/facilities/:id} & Edit an owned location/layout.\\
+PUT & \api{/admin/facilities/:id/capacity} & Rebuild eligible layout.\\
+DELETE & \api{/admin/facilities/:id} & Archive eligible location.\\
+POST & \api{/admin/facilities/:id/restore} & Restore owned location.\\
+GET & \api{/admin/occupancy} & Owned occupancy summary.\\
+GET & \api{/admin/revenue} & Completed demo billing summary.\\\bottomrule
+\end{longtable}
+\subsection{Error handling and access boundaries}
+Invalid values produce validation errors; absent/expired sign-in returns HTTP~401; unauthorized roles or ownership produce forbidden/not-found responses; incompatible state changes produce HTTP~409. Database unavailability is reported as HTTP~503, while internal errors return a generic message. JSON input is limited to 100~KB. These safeguards are not rate limiting, MFA, bot prevention or a formal security guarantee.
+\subsection{Security and privacy decisions}
+Passwords are hashed, role claims come from server-issued tokens and operator queries are owner-scoped. Public slot reads expose occupancy rather than customer identity. Environment values are excluded from Git/archives. Vercel adds no-sniff, frame-denial and referrer-policy headers; API responses are no-store.
+
+JWTs in sessionStorage remain exposed to successful script injection. A complete content-security-policy strategy and browser-security audit are not implemented. Production use also needs verified operator enrollment, abuse controls, secret rotation, monitoring, backup/recovery and privacy requirements for vehicle data.
+
+\section{Deployment and configuration}
+\subsection{Published resources}
+\begin{itemize}
+\item Customer application: \url{https://parkease-india-v2.vercel.app/}
+\item Operator dashboard: \url{https://parkease-india-v2.vercel.app/admin.html}
+\item Project information: \url{https://parkease-india-v2.vercel.app/project.html}
+\item Project website: \url{https://yuvrajbhardwaj11.github.io/PARKEASE_software_engineeringProject/}
+\item Repository: \url{https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject}
+\end{itemize}
+\subsection{Vercel application deployment}
+The final application uses the separate project \code{parkease-india-v2}. Its standalone CLI deployment has no additional root subdirectory. For a future GitHub import of the repository, the required Root Directory is \code{source-code}. The runtime is Node.js 22.x and Framework is Other.
+\begin{lstlisting}
+Install: npm ci --include=dev && npm ci --prefix server --omit=dev
+Build:   npm run build
+Output:  client/dist
+API:     /api/* -> api/index.js
+\end{lstlisting}
+The build compiles Tailwind and copies HTML/JavaScript plus screenshot/diagram assets. The deployed project information page therefore includes execution photographs and downloadable diagrams.
+\subsection{Environment and database isolation}
+\begin{table}[H]\centering\small
+\caption{Environment configuration without secret values}\label{tab:environment}
+\begin{tabularx}{\linewidth}{@{}L{.29\linewidth}X@{}}\toprule
+Variable & Purpose\\\midrule
+\code{MONGO\_URI} & Private Atlas/replica-set connection string.\\
+\code{MONGO\_DB\_NAME} & Explicit database: \code{parkease\_india\_v2}.\\
+\code{JWT\_SECRET} & Private signing key of at least 32 characters.\\
+\code{DEMO\_API\_KEY} & Separate private diagnostic key.\\
+\code{NODE\_ENV} & \code{production} on Vercel.\\
+\code{PORT} & Local standalone port; default example 5000.\\
+\code{CORS\_ORIGINS} & Optional origin allow-list.\\\bottomrule
+\end{tabularx}\end{table}
+The database helper explicitly selects the separate database even if the URI names another one. It rejects the original database name \code{parkease}. The previous \code{parkease-blue.vercel.app} deployment remains independent. Old accounts and records were not migrated by this implementation.
+\subsection{GitHub repository delivery}
+The source and complete ZIP were merged into \code{main}; the folder rename and deployment assets followed in a separate reviewed change. Application source is under \code{source-code/}, and deployment files are under \code{deployment/}. Protected project materials were retained. This report is a new deliverable and does not replace the proposal.
+\subsection{GitHub Pages delivery}
+The user-supplied static ZIP supplied the project site's HTML. A dedicated \code{gh-pages} branch was published with \code{index.html}, \code{.nojekyll} and a README. Pages was enabled for this branch at the root. The gallery adds PNG/PDF assets. Pushing that branch publishes the project website; it does not deploy the backend or change parking data.
+\subsection{Manual application updates}
+Vercel is updated through an authenticated CLI workflow. The deployment guard checks the project name and rejects the known previous project identifier. Automatic GitHub-to-Vercel deployment is not claimed. The diagram distinguishes GitHub storage, a developer checkout/CLI and Vercel build/runtime.
+
+\section{Execution and demonstration}
+\subsection{Local setup}
+Use Node.js 22 and Atlas or a compatible MongoDB replica set. A standalone MongoDB without transaction support is not the documented target for the complete lifecycle. From the repository root:
+\begin{lstlisting}
+cd source-code
+npm ci --include=dev
+npm ci --prefix server
+copy server\.env.example server\.env
+# Edit server/.env privately with your connection and fresh keys.
+npm run build
+npm start
+\end{lstlisting}
+After startup, open:
+\begin{itemize}
+\item Customer: \url{http://localhost:5000/}
+\item Operator: \url{http://localhost:5000/admin.html}
+\end{itemize} Double-clicking HTML does not start the API. A Windows helper used on the development computer starts an isolated local database and serves the website on port 3000; it is machine-specific and is not a substitute for this portable setup.
+\subsection{Demonstration procedure}
+\begin{enumerate}
+\item Open the operator dashboard and create a separate operator account.
+\item Add a demonstration location with a supported city, address, correct pin, INR rate, floors and EV capacity.
+\item Open the customer website in a separate tab/account context; register a driver and vehicle.
+\item Select the city and location. Review capacity/rate and view floors or the map.
+\item Reserve capacity and review the estimated stay. The demo confirms without collecting an advance fee.
+\item Open My parking and simulate arrival. Review the assigned floor/bay and timer.
+\item Request exit for the server-calculated bill. Add demo wallet credits or choose simulated card payment.
+\item Confirm settlement, observe the 15-minute window and simulate exit; review completed history.
+\item Return to the operator portal. Removal and capacity restructuring are blocked during active use; after completion, archive/restore the location.
+\item Open the Pages documentation section. Tap a diagram name, zoom/scroll, switch diagrams, open the PDF and close the viewer.
+\end{enumerate}
+\subsection{Execution screenshots}
+Figures~\ref{fig:landing}--\ref{fig:gallery} show the deployed interfaces. Application captures were taken on 30 November 2026 using temporary accounts and a clearly labelled demo location; those records were removed after capture. They show actual rendered screens, not AI-generated mockups or real parking transactions.
+\begin{figure}[p]\centering
+\includegraphics[width=.94\linewidth]{landing-desktop.png}
+\caption{Deployed customer landing page and search-first interface.}\label{fig:landing}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.94\linewidth]{operator-desktop.png}
+\caption{Operator dashboard with temporary demo location and current capacity.}\label{fig:operator}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.94\linewidth]{driver-desktop.png}
+\caption{Active customer session with assigned space, timer and estimated demo bill.}\label{fig:session}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.29\linewidth]{landing-mobile.png}\hfill
+\includegraphics[width=.29\linewidth]{driver-mobile.png}\hfill
+\includegraphics[width=.29\linewidth]{operator-mobile.png}
+\caption{Mobile execution: landing page, parking search and operator management.}\label{fig:mobile}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=.94\linewidth]{diagram-gallery.png}
+\caption{Pages gallery with name-to-open PNG cards and original PDF links.}\label{fig:gallery}
+\end{figure}
+\subsection{Practical failure cases}
+Invalid pins/capacity require correction. Full/hidden locations cannot accept new reservations. A driver cannot administer parking, and another operator's location cannot be edited. Insufficient credits require top-up or simulated card selection. Expired exit authorization requires revalidation. Data-loading failure provides retry. Duplicate entry/payment/release is rejected where the corresponding state guard applies.
+\clearpage
+
+\section{Verification, results and evidence}
+\subsection{Recorded API results}
+Recorded implementation runs completed \textbf{69 isolated local API checks} and \textbf{67 production API checks}. Two additional expiry fixtures require direct local test-database access, explaining the count difference. Stored results report success. No coverage percentage, latency distribution, user-study outcome or throughput claim is inferred.
+
+These runs were recorded during implementation/deployment validation on 26 November 2026. They were reviewed for this report, not relabelled as a new API run on the report date. Later static-gallery and deployment-document changes were checked separately.
+\begin{longtable}{@{}L{.25\linewidth}L{.43\linewidth}L{.25\linewidth}@{}}
+\caption{Validation scope and practical conclusions}\label{tab:validation}\\\toprule
+Area & Cases/evidence & Conclusion and limit\\\midrule\endfirsthead
+\toprule Area & Cases/evidence & Conclusion and limit\\\midrule\endhead
+Accounts/roles & Login, injected admin role, unauthenticated and driver admin calls. & Tested role boundaries; no penetration audit.\\
+Locations & Two operators, invalid city/pin/capacity, owner spoofing, archive/restore. & Tested owned CRUD/history.\\
+Reservations & Capacity guard, cross-user requests, rate snapshots, cancellation. & Tested conditions; expiry absent.\\
+Entry concurrency & Competing requests for one booking. & One success, duplicate conflict; not a load benchmark.\\
+Settlement/exit & Wallet/card demo, insufficient credits, duplicate payment, expiry and release. & Tested state changes; no gateway/hardware evidence.\\
+Local isolation & URI naming original DB, separate explicit DB selected and sentinel retained. & Original test DB unchanged in that case.\\
+Desktop/mobile & Operator creation/edit, customer booking, arrival, payment, exit, history. & Browser workflow pass; not all-device coverage.\\
+Refined interface & Sorting, estimates, validation, search, retry, keyboard close and overflow. & Selected usability checks passed.\\
+Pages website & Public HTML match, menu, tabs and application links. & Static publication verified.\\
+Diagram gallery & Eight PNG/PDF downloads, zoom/fit/actual size, selection, Escape and scrolling. & Local/live checks passed on 1 December 2026.\\\bottomrule
+\end{longtable}
+\subsection{Reproducing the portable API checks}
+Use only an authorized demonstration database. The script creates synthetic users/locations; a commercial business dataset is not a casual test target.
+\begin{lstlisting}
+# From source-code; choose your authorized demo deployment.
+$env:BASE_URL = 'https://your-demo-project.vercel.app'
+node scripts/test-api.mjs
+\end{lstlisting}
+The portable script normally reports 67 checks. An isolated local harness can enable the two direct-database expiry fixtures. Production test records were removed using their exact synthetic ownership records, not a broad deletion of real users.
+\subsection{Build and preservation}
+The refined and renamed source built successfully, including static asset copying. Syntax checks passed. Source/built/live project galleries loaded six execution images and their diagrams. Complete-source ZIP CRC/private-file exclusions passed. Protected root folder tree hashes were checked during merges; original diagram PDFs retain matching checksums.
+\subsection{Evidence limitations}
+The evidence verifies selected routes and workflows. It does not establish universal idempotency, traffic reduction, sensor accuracy, payment reconciliation, disaster recovery, accessibility compliance or a production SLA. No unmeasured throughput, latency percentile, availability percentage or satisfaction score is reported.
+
+\section{Design diagrams and implementation mapping}
+\subsection{Diagram inventory}
+All eight diagrams appear as vector drawing plates in Appendix~\ref{app:drawings}. Native drawing sizes are retained for zoomable detail. The main report follows the proposal's A4 format; large drawing plates are a deliberate engineering appendix. PNGs are also available in the public gallery.
+\begin{longtable}{@{}L{.24\linewidth}L{.45\linewidth}L{.24\linewidth}@{}}
+\caption{Preserved diagrams and implementation interpretation}\label{tab:diagrams}\\\toprule
+Diagram & Interpretation & Plate\\\midrule\endfirsthead
+\toprule Diagram & Interpretation & Plate\\\midrule\endhead
+Data flow & Original context, main flows and reservation/payment decomposition. Hardware/gateway flows remain simulated or future. & \ref{app:dataflow}\\
+Use case & Driver/admin requirements. Final operators are owner-scoped; not every conceptual admin action has a screen. & \ref{app:usecase}\\
+ER model & Broad entity design. Final persistence has seven collections, not separate camera/gateway/wallet services. & \ref{app:er}\\
+Class model & Original 16-class domain view, not 16 implemented database classes. & \ref{app:class}\\
+Swimlane & Responsibilities through the journey. Camera/gateway lanes describe simulated/future integrations. & \ref{app:swimlane}\\
+Sequence & Detailed message order and alternatives. Final code implements a bounded demo subset. & \ref{app:sequence}\\
+Collaboration & Numbered object/service communications in the broader design. & \ref{app:collaboration}\\
+Deployment & As-built frontend/API, Atlas, configuration and manual build/publish path. & \ref{app:deployment}\\\bottomrule
+\end{longtable}
+\subsection{From design to the delivered subset}
+The seven original PDFs are preserved without rewriting them to imply hardware or payment-provider completion. Their PNGs are rendered from main/Docs/Diagrams and accompanied by source paths/checksums. The new deployment diagram records the actual hosted version. This distinguishes design intent from verified execution.
+\subsection{Gallery execution}
+A diagram name opens the full PNG in a native dialog. Fit-width and actual-size controls support reading; sequence and swimlane sheets require scrolling. Users can switch among all eight diagrams or inspect direct PNG/PDF links. The original PDFs and editable deployment draw.io file remain available through the repository deliverables.
+
+\section{Scalability, risks and future work}
+\subsection{Current scalability position}
+Vercel separates static delivery from a serverless API, and Atlas centralizes persistence. These are useful boundaries, not proof of city-scale operation. Multiple instances may each use their own connection pool. Facility listing is unpaginated, account overview has fixed limits and polling adds repeated reads. Operational sizing requires load/fault tests, query/index review, rate limits and monitoring.
+\subsection{Risks and mitigations}
+\begin{longtable}{@{}L{.24\linewidth}L{.32\linewidth}L{.37\linewidth}@{}}
+\caption{Important final-system risks}\label{tab:risks}\\\toprule
+Risk & Present treatment & Remaining work\\\midrule\endfirsthead
+\toprule Risk & Present treatment & Remaining work\\\midrule\endhead
+Abandoned bookings & Capacity/state checks and pending cancellation. & Expiry, reconciliation and robust retry/idempotency.\\
+Incorrect listing & Field/range validation and ownership scope. & Business verification, moderation and verified pins.\\
+Payment confusion & Visible simulation labels; no provider call. & Provider integration, reconciliation, refund rules and compliance.\\
+Hardware mismatch & Explicit entry/exit simulations. & Camera/sensor/gate safety, accuracy and offline testing.\\
+Browser compromise & Hashed passwords, JWT and owner checks. & XSS/CSP/session review, abuse controls and security audit.\\
+Stale availability & Server transactions and periodic refresh. & Reconciliation/event delivery and measured freshness policy.\\
+Operational failure & Errors, retry and readiness check. & Monitoring, backups, restore drills, alerts and load/fault tests.\\
+Financial reporting & Clearly labelled demo totals. & Actual accounting and verified provider events before handling money.\\\bottomrule
+\end{longtable}
+\subsection{Future extensions}
+Priorities are verified operators, abandoned-booking expiry, complete cancellation/refund rules, real provider integration, physical ANPR/barrier/occupancy integration and comprehensive security/operational testing. Prediction, ML recommendation, dynamic pricing, EV charging control and larger interoperability remain future work, not delivered features.
+
+\section{Final deliverables and conclusion}
+\subsection{Deliverable checklist}
+\begin{itemize}
+\item Customer/operator application in source-code, with API, schemas, build scripts and deployment guard.
+\item Separate live Vercel application and Atlas database; previous implementation preserved.
+\item Deployment guide, editable draw.io drawing, PDF/PNG architecture and complete-source ZIP.
+\item Same-repository GitHub Pages site with an eight-diagram name-to-open PNG gallery.
+\item This LaTeX/PDF final report with original design plates, screenshots, API/workflow explanation and verification evidence.
+\end{itemize}
+\subsection{Conclusion}
+ParkEase demonstrates a connected lifecycle from city discovery to capacity reservation, simulated entry, persistent parking state, demo settlement and authorized exit. Its operator portal makes that workflow configurable through owned locations and layouts. It has progressed beyond the proposal into a deployed and documented academic application.
+
+The result remains bounded: it demonstrates software behavior, not physical camera/barrier access, money movement, verified businesses or measured traffic benefits. Preserving original designs alongside an as-built deployment view makes the report comprehensive and accurate about completed work.
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\bibitem{source} ParkEase project repository. Final application under source-code and original PDFs under Docs/Diagrams. \url{https://github.com/Yuvrajbhardwaj11/PARKEASE_software_engineeringProject}. Reviewed 1 December 2026.
+\bibitem{app} ParkEase deployed academic application. \url{https://parkease-india-v2.vercel.app/}. Execution captures: 30 November 2026.
+\bibitem{pages} ParkEase project website/diagram library. \url{https://yuvrajbhardwaj11.github.io/PARKEASE_software_engineeringProject/}. Live gallery verified 1 December 2026.
+\bibitem{proposal} ParkEase proposal, Proposal/parkease (3).tex and Proposal/parkease (4).pdf in the repository. Used for document format only; proposed claims are not copied as completed results.
+\bibitem{vercel} Vercel, Express hosting and CLI documentation. \url{https://vercel.com/docs/frameworks/backend/express}; \url{https://vercel.com/docs/cli}.
+\bibitem{mongodb} MongoDB, Transactions. \url{https://www.mongodb.com/docs/manual/core/transactions/}.
+\bibitem{github} GitHub, Configuring a publishing source for GitHub Pages. \url{https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Full-size drawing plates}\label{app:drawings}
+The following plates reproduce the original vector PDFs at native drawing sizes, including the tall sequence/swimlane sheets. Zooming preserves vector text and lines. The seven design plates describe the broader target; the deployment plate describes the completed hosted system. Table~\ref{tab:diagrams} maps them to the implementation.
+
+The source bundle includes these PDFs and all screenshot assets. No password, live connection string, signing key or diagnostic key is included.
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Data flow diagram -- original design},app:dataflow}]{figures/data-flow.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Use case diagram -- original design},app:usecase}]{figures/use-case.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{ER diagram -- original design},app:er}]{figures/er-model.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Class diagram -- original design},app:class}]{figures/class-model.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Swimlane diagram -- original design},app:swimlane}]{figures/swimlane.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Sequence diagram -- original design},app:sequence}]{figures/sequence.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Collaboration diagram -- original design},app:collaboration}]{figures/collaboration.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,2,{Deployment diagram -- as built},app:deployment}]{figures/deployment.pdf}
+\end{document}
