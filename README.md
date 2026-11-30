@@ -19,3 +19,9 @@ Customer: https://parkease-india-v2.vercel.app/
 Operator: https://parkease-india-v2.vercel.app/admin.html
 
 GitHub Pages hosts the static project website. The backend remains hosted on Vercel. Payments, wallet credits, camera scans and gates are simulations.
+
+## Tap-to-open diagram gallery
+
+The eight diagram cards contain PNG previews: the seven original PDFs under main/Docs/Diagrams plus the final deployment diagram under main/deployment. Tap a preview to open the full PNG, zoom, scroll, switch diagrams or open the original PDF. Escape closes the viewer. PNG/PDF links also work without JavaScript.
+
+assets/diagrams/manifest.json records the source main commit, original paths and PDF checksums. Copies preserve the original PDF bytes; no main-branch source diagrams were changed.
