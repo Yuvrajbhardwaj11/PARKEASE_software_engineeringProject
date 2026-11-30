@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}\usepackage{graphicx}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183F45}
+\hypersetup{pdftitle={ParkEase Working Prototype Report},pdfauthor={ParkEase Project Team}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\pagestyle{plain}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\large SOFTWARE ENGINEERING PROJECT\par}
+\vspace{18mm}
+{\Huge\bfseries\color{ink} ParkEase\par}
+\vspace{6mm}
+{\Large Parking Management and Reservation System\par}
+\vspace{12mm}
+{\LARGE\bfseries Working Prototype Report\par}
+\vspace{3mm}
+{\large September 2026\par}
+\vspace{3mm}\par\includegraphics[width=60mm]{thapar-logo.jpg}\par\vspace{1mm}
+\textbf{Submitted to:}\\[2mm]
+\textbf{Mr.Jeelani Asif}\\[3mm]
+\textbf{Prepared by}\\[5mm]
+\begin{tabular}{ll}
+Soham Kumar & 1024030775\\
+Yuvraj Bhardwaj & 1024030771\\
+Tanishk Batra & 1024030769
+\end{tabular}
+\vfill
+Department of Computer Engineering\\[3mm]
+\textbf{Thapar Institute of Engineering and Technology}
+\vspace{15mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Prototype Overview and Objectives}
+ParkEase is a web application prototype for finding parking facilities and making parking reservations. It demonstrates a user journey from account registration and vehicle management to facility search, slot selection, mock payment, booking confirmation, and booking history.
+
+The prototype uses a responsive React frontend, a Node.js and Express REST API, and MongoDB for persistent application data. This report describes the working prototype presented at this stage of development.
+
+The objectives are to:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item provide account registration and login using JWT authentication;
+\item allow users to maintain multiple vehicle profiles;
+\item display facilities, occupancy information, and available slots;
+\item support facility search, floor selection, and parking reservations;
+\item demonstrate payment through a mock transaction and issue a QR confirmation;
+\item retain reservations in booking history through backend data persistence.
+\end{itemize}
+
+\subsection{Scope at This Stage}
+The prototype demonstrates software interactions using application data. The occupancy display represents the availability held by the application. It does not establish that live physical sensors or parking cameras are connected. Payment is simulated, so the demonstration does not establish processing of real financial transactions. The QR code serves as booking confirmation; automatic gate operation is outside this prototype's demonstrated scope.
+
+\section{User Workflow}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item \textbf{Register or log in.} The user creates an account or submits existing credentials. The backend handles authentication using JWT.
+\item \textbf{Complete the vehicle profile.} The user adds vehicle information and selects a vehicle for the booking. Multiple vehicle profiles are supported.
+\item \textbf{Search for parking.} The user searches by location or facility name and reviews the matching facilities. An interactive map view is included in the frontend feature set.
+\item \textbf{Review availability.} The user views occupancy and available slots for the selected facility.
+\item \textbf{Reserve a slot.} The user selects a floor and a parking slot, then submits the reservation through the API. The reservation is stored in MongoDB.
+\item \textbf{Complete mock payment.} The user follows the demonstration payment flow associated with the reservation.
+\item \textbf{Receive confirmation.} The application displays the booking confirmation and its QR code.
+\item \textbf{Review booking history.} The user can find the reservation in booking history. The frontend also includes a ratings feature.
+\end{enumerate}
+\clearpage
+
+\section{Architecture and Technology Stack}
+The frontend presents forms, search results, availability, and booking information. It sends HTTP requests to the Express REST API. The backend handles the application logic and reads or writes MongoDB records. JWT authentication supports protected interactions associated with the signed-in user.
+
+\subsection{Frontend}
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{34mm}Y@{}}
+\toprule
+\textbf{Technology} & \textbf{Role}\\\midrule
+React & Component-based user interface.\\
+React Router & Navigation between application views.\\
+CSS / Tailwind & Styling and responsive layouts.\\
+Local Storage & Client-side persistence used by the prototype; MongoDB remains the backend data store.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Backend and Database}
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{34mm}Y@{}}
+\toprule
+\textbf{Technology} & \textbf{Role}\\\midrule
+Node.js & JavaScript runtime for the server.\\
+Express & Request routing and REST API implementation.\\
+MongoDB & Persistent storage for application entities.\\
+JWT & Token-based authentication.\\
+REST API & Communication between the React frontend and backend.\\
+\bottomrule
+\end{tabularx}
+
+\section{Prototype Capabilities}
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{43mm}Y@{}}
+\toprule
+\textbf{Capability} & \textbf{Prototype behavior}\\\midrule
+Accounts & Registration and login with JWT authentication.\\
+Vehicles & Add and manage multiple vehicle profiles.\\
+Facility discovery & Search by location or facility name, with a map view.\\
+Occupancy & Display application availability and parking slots.\\
+Reservations & Select a floor and slot, create a booking, and view reservations.\\
+Payments & Demonstrate a mock payment flow.\\
+Confirmation & Display booking details and a QR code.\\
+History and ratings & Provide booking history and ratings in the frontend.\\
+Persistence & Store and retrieve application data through MongoDB.\\
+Responsive interface & Support desktop and mobile browser layouts.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+
+\section{Backend API}
+The working-prototype presentation lists the following endpoints. The table preserves the documented paths without assuming additional endpoints or response formats.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{17mm}p{54mm}Y@{}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose}\\\midrule
+POST & \texttt{/auth/register} & Register a user.\\
+POST & \texttt{/auth/login} & Authenticate a user.\\
+GET & \texttt{/facilities} & Retrieve facility listings.\\
+GET & \texttt{/facilities/:id} & Retrieve one facility.\\
+GET & \texttt{/vehicles} & Retrieve user vehicles.\\
+POST & \texttt{/reservations} & Create a reservation.\\
+GET & \texttt{/reservations} & Retrieve user reservations.\\
+POST & \texttt{/payments} & Handle the mock payment step.\\
+\bottomrule
+\end{tabularx}
+
+The presentation also describes CRUD operations for prototype entities. Its endpoint list does not document every create, update, and delete route, so this report does not claim a complete API specification.
+
+\section{MongoDB Data Model}
+The following logical collections and fields are shown in the prototype presentation. Field names describe the model at this stage rather than a complete database validation specification.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{32mm}Y@{}}
+\toprule
+\textbf{Collection} & \textbf{Documented fields}\\\midrule
+Users & ID, Email, Password, Name, Phone, Created\\
+Vehicles & ID, UserID, Plate, Type, Color, Year\\
+Facilities & ID, Name, Location, Capacity, Rate\\
+Slots & ID, FacilityID, FloorNo, Status, Type\\
+Reservations & ID, UserID, SlotID, StartTime, EndTime\\
+Payments & ID, ReservationID, Amount, Status, Date\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Relationships}
+A user can have multiple vehicles and reservations. A facility contains parking slots. Each reservation identifies a user and slot, and each payment is associated with a reservation. These references connect the account, parking inventory, and booking records used by the workflow.
+
+The field labelled Password represents credential information in the presentation. The presentation alone does not establish its storage protection. Password hashing, authorization checks, and input validation must be verified in the implementation before any production deployment.
+\clearpage
+
+\section{Prototype Demonstration and Local Setup}
+\subsection{Demonstration Links}
+The following links were supplied with the working prototype:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item \textbf{Prototype explanation page:}\\
+\url{https://parkeaselandingpageforprototypeexplai.netlify.app/}
+\item \textbf{Prototype deployment:}\\
+\url{https://parkease-bbnr-ma9oqdzsn-yuvrajbhardwajs-projects.vercel.app/}
+\item \textbf{Repository identified in the presentation:}\\
+\url{https://github.com/Yuvrajbhardwaj11/software_engineeringProject}
+\end{itemize}
+
+The project structure is described as \texttt{/client} for the React frontend and \texttt{/server} for the Node.js and Express backend.
+
+\subsection{Local Setup Procedure}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item Obtain the prototype repository and open the project directory.
+\item Install the project dependencies in both \texttt{client} and \texttt{server}, using the commands specified by the repository.
+\item Start MongoDB locally or configure a cloud MongoDB connection. Provide the environment settings required by the backend.
+\item From \texttt{server}, run \texttt{npm start}. The presentation specifies backend port 5000.
+\item From \texttt{client}, run \texttt{npm start}. The presentation specifies \texttt{localhost:3000} for the frontend.
+\item Register a demonstration account and follow the booking workflow using test data and mock payment.
+\end{enumerate}
+
+\subsection{Demonstration Checklist}
+This checklist provides a repeatable walkthrough. It records expected behavior, not a claim that a separate formal test suite has passed.
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{40mm}Y@{}}
+\toprule
+\textbf{Check} & \textbf{Expected observation}\\\midrule
+Register and log in & Account creation and access to the authenticated interface.\\
+Manage vehicles & Added vehicle information is available for booking.\\
+Search facilities & Results correspond to the entered location or facility name.\\
+Review availability & Facility and slot information is visible before reservation.\\
+Create a booking & Selected floor and slot are reflected in the reservation.\\
+Mock payment & Demonstration payment produces a booking confirmation and QR code.\\
+View history & The reservation appears in the user's booking history.\\
+Check persistence & Saved application records can be retrieved through the backend.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+
+\section{Limitations and Next Development Phase}
+\subsection{Prototype Limitations}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item Mock payment demonstrates the interaction only. Real payment processing and settlement are outside the demonstrated scope.
+\item Application occupancy is not evidence of connected IoT sensors or verified physical parking availability.
+\item Users select a floor and slot during booking. Arrival-time allocation and ANPR-controlled access remain future work.
+\item QR confirmation does not establish physical barrier integration or an operational entry and exit system.
+\item The material does not provide measured performance results, load-test evidence, security audit results, or a production-readiness assessment.
+\end{itemize}
+
+\subsection{Roadmap}
+The working-prototype presentation proposes the following later phases. They are planned extensions and are not included as completed capabilities in this report.
+
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{22mm}Y@{}}
+\toprule
+\textbf{Phase} & \textbf{Planned work}\\\midrule
+Phase 2 & ANPR camera integration, real-time slot allocation, and a React Native mobile application.\\
+Phase 3 & Dynamic pricing, a wallet for frequent or local users, and an advanced analytics dashboard.\\
+Phase 4 & Multi-city expansion, IoT sensor integration, and machine-learning-based occupancy prediction.\\
+\bottomrule
+\end{tabularx}
+
+\section{Conclusion}
+The ParkEase prototype demonstrates the central parking reservation journey through a React interface, an Express REST API, and MongoDB persistence. Users can manage vehicles, search for facilities, review availability, reserve a slot, follow a mock payment flow, and receive booking confirmation with a QR code and history record.
+
+This stage provides a foundation for further implementation and testing. Hardware access control, arrival-time allocation, wallets, dynamic pricing, analytics, and sensor-based occupancy are reserved for subsequent development.
+
+\section*{Reference Material}
+\addcontentsline{toc}{section}{Reference Material}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}
+\item \textit{ParkEase Working Prototype Demonstration}, project presentation, including the technology stack, API list, database schema, user workflow, demonstration links, and roadmap.
+\item \textit{ParkEase: Parking Management \& Reservation System -- Prototype Document}, September 2026.
+\end{enumerate}
+\end{document}
+
+
+
+
+
+
+
+
