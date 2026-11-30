@@ -12,7 +12,7 @@
   },
   "checks": [
     "Node build passed",
-    "Repository and compiled project galleries passed",
+    "Source project page and compiled project gallery passed",
     "All screenshot/diagram images load",
     "PDF downloads pass",
     "390px and 1440px project layouts have no horizontal overflow",
@@ -25,5 +25,6 @@
     "journal",
     "client",
     "server"
-  ]
+  ],
+  "preservedLatestRootIndexDeletion": true
 }

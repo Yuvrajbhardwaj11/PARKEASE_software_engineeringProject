@@ -10,7 +10,7 @@ The final deployed application is in **[`source-code/`](source-code/)**. It cont
 
 Download the entire final project as one file: **[ParkEase_Final_Source.zip](ParkEase_Final_Source.zip)**. This refreshed archive contains the renamed source-code folder, current screenshots and the draw.io/PDF deployment diagram. It includes compiled frontend assets; generated assets are excluded from the source folder in Git and rebuilt with `npm run build`.
 
-Archive SHA-256: `7a8e58c3af9e804d78d943db0e58fc8589a96fd7e685b8886a7d4900d2c94754`
+Archive SHA-256: `a179945c8370f278bd6891badd379350e97071e60e851e28365aa80e787f1aab`
 
 | Path | Contents |
 | --- | --- |
