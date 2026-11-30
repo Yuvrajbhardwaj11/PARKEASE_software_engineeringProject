@@ -46,3 +46,81 @@
 * Performed final verification of the backend, diagrams, prototype, PPT, and project documentation.
 * Updated the final PPT with prototype deployment details and ensured consistency between the implementation and documentation.
 
+
+## Retrospective weekly extension: September - November 2026
+
+> **Work areas supplied by the team:** API development, deployment, presentation and testing. Weekly date placement and detailed entries below are a reconstructed draft for review, not independently verified historical timestamps. Existing entries through 8 September remain unchanged.
+> Weekly start dates are seven days apart from 14 September through 30 November 2026. The final entry stops at the requested cutoff. Work completed on 1 December, including completion of the final report and PNG viewer, is not backdated here.
+
+### 14 September - 20 September
+
+* Reviewed the API endpoint inventory and request/response contracts.
+* Reviewed account authentication and server route organization.
+* Updated presentation notes connecting prototype features to API modules.
+
+### 21 September - 27 September
+
+* Worked on user and vehicle API validation and ownership checks.
+* Reviewed facility discovery endpoints and supported-city filtering.
+* Tested malformed identifiers and unauthenticated API requests.
+
+### 28 September - 4 October
+
+* Worked on reservation creation, capacity checks and booking confirmation.
+* Reviewed pending cancellation and capacity-restoration behavior.
+* Tested reservation state conflicts and cross-user requests.
+
+### 5 October - 11 October
+
+* Integrated API routes with the MongoDB-backed application flow.
+* Reviewed operator location create/edit and ownership restrictions.
+* Updated the presentation with the implemented parking workflow.
+
+### 12 October - 18 October
+
+* Worked on simulated entry and matching-slot allocation.
+* Reviewed duplicate-entry guards and transaction boundaries.
+* Tested EV preference and standard-slot fallback cases.
+
+### 19 October - 25 October
+
+* Worked on exit-request and time-based billing APIs.
+* Reviewed rate snapshots, minimum-minute billing and rounding.
+* Prepared presentation explanations for session and exit states.
+
+### 26 October - 1 November
+
+* Worked on demo wallet top-ups and settlement endpoints.
+* Reviewed insufficient-credit and duplicate-payment responses.
+* Tested exit authorization expiry, revalidation and slot release.
+
+### 2 November - 8 November
+
+* Reviewed operator archival, restoration and capacity reconfiguration APIs.
+* Tested role boundaries and blocked removal during active parking.
+* Refined API error responses and integration feedback.
+
+### 9 November - 15 November
+
+* Reviewed Postman-style request and response scenarios.
+* Organized lifecycle regression and concurrency conflict checks.
+* Updated presentation material with API/database integration results.
+
+### 16 November - 22 November
+
+* Prepared Vercel install, build and runtime configuration.
+* Reviewed private environment variables and separate database settings.
+* Tested deployment readiness and correct project linking.
+
+### 23 November - 29 November
+
+* Reviewed the recorded local and production API test results.
+* Verified the deployed customer/operator lifecycle and failure handling.
+* Updated deployment explanations, execution screenshots and presentation notes.
+
+### 30 November
+
+* Reviewed the final source-code folder and complete source archive.
+* Verified public deployment and GitHub Pages live-demo links.
+* Refined final presentation and API/deployment/testing summaries.
+
